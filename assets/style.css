@@ -256,3 +256,9 @@ footer{background:transparent;border:0;padding:10px 0 26px}
 .ctl2 .btn.big small{font:600 11.5px/1.3 var(--fa)}
 
 .calcsteps{padding-right:22px;line-height:2;font-size:15px}.calcsteps li{margin-top:6px}
+.onlye1{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;margin-top:14px;padding:16px 18px;border-radius:20px;border:2px solid #12865a;background:linear-gradient(135deg,#e8f6ef,#ffffff);cursor:pointer;text-align:right;color:var(--ink);box-shadow:0 10px 24px #12865a22}
+.onlye1 b{font:800 19px var(--fd);color:#0b5e3f}.onlye1 .en{font:600 13.5px var(--fe);color:#3a4350;align-self:stretch;text-align:left}
+.onlye1 .oe-k{font:800 12px var(--fe);background:#12865a;color:#fff;padding:3px 10px;border-radius:999px}
+.onlye1 .oe-m{font-size:13.5px;color:#5b6573;margin-top:2px}
+.onlye1:active{transform:scale(.99)}
+.memebox{margin:12px auto 0;max-width:420px;padding:10px 14px;border-radius:14px;background:#fff8e1;border:1px dashed #e0a63a;font:700 15px/1.7 var(--fd)}
