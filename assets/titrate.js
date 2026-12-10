@@ -66,6 +66,7 @@ function benchDraw0(){const ex=T.ex;if(T.fi>=ex.flasks.length)return T.opts.done
  const next=ph===0?`حط <bdi dir="ltr">10 ml</bdi> من العينة في الفلاسك`:ph===1?`ضيف ${I.drops==10?'10 نقط':'نقطتين'} <bdi dir="ltr">${I.name}</bdi> على العينة`:ph===2?`املأ البيوريت بـ <bdi dir="ltr">${tit.N} N ${tit.name}</bdi>`:(train?coach(ph,f,d,flashing):'نقّط وراقب لون الفلاسك');
  T.host.innerHTML=`<div class="bench card">
  <div class="bhead"><b>الفلاسك ${T.fi+1} من ${ex.flasks.length}</b><span class="en">${I.name}</span>${ph<3?`<span class="stepn">الخطوة ${ph+1} من 4</span>`:'<span class="stepn">المعايرة</span>'}</div>
+ <div class="kn"><span>🧴 في البيوريت: <b><bdi dir="ltr">${tit.N} N ${tit.name}</bdi></b> <small>(تركيزه معروف)</small></span><span>⚗️ في الفلاسك: <b><bdi dir="ltr">${SHORT[T.key]}</bdi></b> <small>(تركيزها مجهول، هو اللي هتحسبه)</small></span></div>
  <div class="stat"><span class="sw" style="background:${c.fill}"></span><span class="st1"><small>لون الفلاسك</small><b class="en">${esc(c.label)}</b></span>${ph===3&&train?`<span class="st2"><small>البيوريت</small><b class="en readv">${T.v.toFixed(2)} ml</b></span>`:''}</div>
  <div class="labrow"><div class="side"><div class="say">${T.react?`<div class="done">${T.react}</div>`:''}${explain(ph,f,c,d,flashing,train)}</div></div>
  <div class="rigbox">${rigSVG({v:T.v,burEmpty:ph<3,flaskEmpty:ph===0,fill:c.fill,flash:flashing?T.flashC:null,drop:T.justAdded===1,stream:T.justAdded===2,showRead:train,swirl:T.justAdded,anim:T.anim,hl:ph<2?'flask':ph===2?'bur':null,hlText:ph===0?'العينة هنا ↓':ph===1?'المؤشر هنا ↓':''})}</div></div>
@@ -97,6 +98,7 @@ function coach(ph,f,d,flashing){const x=T.ex.flasks[T.fi];
  if(d>1)return 'كمّل دفعات، اللون لسه زي ما هو.';
  return flashing?'شفت اللون ظهر واختفى؟ يبقى <b>قرّبت جدًا</b>. من دلوقتي <b>نقطة واحدة</b> بس، وبص بعد كل نقطة.':'قرّبت! كمّل <b>نقطة نقطة</b>.'}
 function TMODE(m){T.mode=m;ST.set('tmode',m);benchDraw()}
+const SHORT={e1:'HCl',e2:'NaOH + Na₂CO₃',e3:'HCl + CH₃COOH'};
 const SNAME={e1:'HCl sample',e2:'NaOH & Na₂CO₃ mixture',e3:'HCl & CH₃COOH mixture'};
 function ADD(dv){if(T.v+dv>25){toast('البيوريت 25 ml بس');return}const pv=T.v;T.v=+(T.v+dv).toFixed(2);T.react=`نزل ${dv>=0.5?'<bdi dir="ltr">1 ml</bdi>':'نقطة'} في الفلاسك`;T.anim={pv,pfill:T.lastFill};T.cnt=[pv,T.v,dv>=0.5?750:350];T.pts.push([T.v,tState()]);T.sw=1;T.justAdded=dv>=0.5?2:1;benchDraw();clearTimeout(T.st);T.st=setTimeout(()=>{T.sw=0;const w=document.querySelector('.flask-wrap');if(w)w.classList.remove('swirl')},420)}
 function HOLD(on){clearInterval(T.hold);if(on)T.hold=setInterval(()=>ADD(0.05),90)}

@@ -309,3 +309,5 @@ footer{background:transparent;border:0;padding:10px 0 26px}
 .bench.card{padding:14px}
 .bhead{padding-bottom:2px}
 @media(max-width:400px){.xb{font-size:14.5px}.xt b{font-size:16px}.bench.card{padding:12px}}
+.kn{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding:8px 12px;border-radius:12px;background:#f7f5ef;border:1px solid var(--ln);font-size:14px;line-height:1.6}
+.kn small{color:var(--mut);font-size:12px}
