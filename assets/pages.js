@@ -1,7 +1,8 @@
 /* © Mohanad Abdelhay — هذا العمل من صنع مهند عبدالحي */
 const IMGS=['m-071','m-072','m-073','m-074','m-075','m-076','m-077','m-078','m-079','m-080','m-081','m-082','m-083','m-084','m-085','m-086','m-087','m-088','m-089','m-090','m-091','m-092','m-093','m-094','m-095','m-096','m-097','m-098','m-099'];
-const LIMGS=['hn-2','hn-3','hn-4','hn-5','l6-02','l6-03','l6-04','l6-05','l6-06','l6-07','l6-08','l6-09','l6-10','l6-11','l6-12','l6-13','l78-03','l78-04','l78-05','l78-06','l78-07','l78-08','l78-09','l78-10','l78-11','l78-12','l78-13','l9-02','l9-03','l9-04','l9-05','l9-06','l9-07','l9-08','l9-09'];
-const imgCap=x=>x.startsWith('hn-')?'Lab slides · HCl ≠ NaOH · '+x.slice(3):x.startsWith('m-')?'Manual p. '+(+x.slice(2)-6):x.startsWith('l6')?'Lec 6 · slide '+(+x.slice(3)):x.startsWith('l78')?'Lec 7&8 · slide '+(+x.slice(4)):'Lec 9 · slide '+(+x.slice(3));
+const TIMGS=['hn-1','hn-2','hn-3','hn-4','hn-5'];
+const LIMGS=['l6-02','l6-03','l6-04','l6-05','l6-06','l6-07','l6-08','l6-09','l6-10','l6-11','l6-12','l6-13','l78-03','l78-04','l78-05','l78-06','l78-07','l78-08','l78-09','l78-10','l78-11','l78-12','l78-13','l9-02','l9-03','l9-04','l9-05','l9-06','l9-07','l9-08','l9-09'];
+const imgCap=x=>x.startsWith('hn-')?'ملف التيمز · صفحة '+x.slice(3):x.startsWith('m-')?'Manual p. '+(+x.slice(2)-6):x.startsWith('l6')?'Lec 6 · slide '+(+x.slice(3)):x.startsWith('l78')?'Lec 7&8 · slide '+(+x.slice(4)):'Lec 9 · slide '+(+x.slice(3));
 const EXN=[['e1','HCl sample','Direct titration','#2456d6'],['e2','NaOH & Na₂CO₃ mixture','Two-indicators titration','#7c3aed'],['e3','HCl & CH₃COOH mixture','Two-indicators titration','#c2410c']];
 function verseHTML(){return `<div class="verse vwait" id="verse"><div class="salla">صلِّ على النبي ﷺ</div><div class="ayah"><span class="orn">﴿</span> وَقُل رَّبِّ زِدْنِي عِلْمًا <span class="orn">﴾</span></div><div class="vref">سورة طه · ١١٤</div></div>`}
 function showVerse(){try{Promise.race([Promise.all([document.fonts.load('40px "Amiri Quran"','وَقُل رَّبِّ'),document.fonts.load('700 18px Amiri','صلِّ')]),new Promise(r=>setTimeout(r,1400))]).then(()=>{const v=$('#verse');if(v)v.classList.remove('vwait')},()=>{const v=$('#verse');if(v)v.classList.remove('vwait')})}catch(e){const v=$('#verse');if(v)v.classList.remove('vwait')}}
@@ -79,9 +80,10 @@ function pageExp(k){const E=EXT[k];window.ZS=E.img.map(x=>'img/'+x+'.jpg');
  <div class="row" style="margin-top:12px"><button class="btn sm" onclick="pgGo(3)">المعمل الافتراضي</button><a class="btn sm" href="practical.html#${k}">امتحان عملي</a></div></div>${pager(secs)}`;
  PG.end=E.no<3?[`exp${E.no+1}.html`,`Exp ${E.no+1}`]:['practical.html','الامتحان العملي'];
  bench(k,$('#benchhost'));pgInit()}
-function pageManual(){let f=location.hash.slice(1)||'m';const draw=()=>{const L=f=='m'?IMGS:LIMGS;window.ZS=L.map(x=>'img/'+x+'.jpg');
- $('#app').innerHTML=`<h1>المذكرة والمحاضرات</h1><p class="sub">الصفحات الأصلية: جزء المعايرة من مذكرة العملي، وسلايدات محاضرات د. منار 6 و7 و8 و9. دوس على أي صفحة تكبرها وقلّب بالأسهم.</p>
- <div class="seg" style="margin-top:12px"><button class="${f=='m'?'on':''}" onclick="MF('m')">مذكرة العملي (${IMGS.length} صفحة)</button><button class="${f=='l'?'on':''}" onclick="MF('l')">سلايدات المحاضرات (${LIMGS.length})</button></div>
+function pageManual(){let f=location.hash.slice(1)||'t';const draw=()=>{const L=f=='t'?TIMGS:f=='m'?IMGS:LIMGS;window.ZS=L.map(x=>'img/'+x+'.jpg');
+ $('#app').innerHTML=`<h1>المذكرة والملفات</h1><p class="sub">الصفحات الأصلية: ملف التيمز بتاع تجربة HCl ≠ NaOH، وجزء المعايرة من مذكرة العملي، وسلايدات محاضرات د. منار 6 و7 و8 و9. دوس على أي صفحة تكبرها وقلّب بالأسهم.</p>
+ <div class="seg" style="margin-top:12px;flex-wrap:wrap"><button class="${f=='t'?'on':''}" onclick="MF('t')">✓ ملف التيمز: HCl ≠ NaOH (${TIMGS.length} صفحات)</button><button class="${f=='m'?'on':''}" onclick="MF('m')">مذكرة العملي (${IMGS.length} صفحة)</button><button class="${f=='l'?'on':''}" onclick="MF('l')">سلايدات المحاضرات (${LIMGS.length})</button></div>
+ ${f=='t'?'<div class="srcb teams" style="margin-top:12px"><b>✓ ده الملف اللي نزل على التيمز، وتجربة 1 في الموقع مبنية عليه.</b></div>':''}
  <div class="slides" style="margin-top:14px">${L.map(x=>`<figure onclick="zoom('img/${x}.jpg',ZS)"><img loading="lazy" src="img/${x}.jpg" alt=""><figcaption>${imgCap(x)}</figcaption></figure>`).join('')}</div>`};window.MF=v=>{f=v;history.replaceState(null,'','#'+v);draw()};draw()}
 function pageReview(){$('#app').innerHTML=`<h1>مراجعة سريعة</h1><p class="sub">كل اللي لازم يكون في دماغك قبل ما تدخل، في صفحة واحدة.</p>
  <h2>التلات تجارب في جدول</h2>${cmpTable()}

@@ -1,6 +1,6 @@
 /* © Mohanad Abdelhay — هذا العمل من صنع مهند عبدالحي */
 const EXT={
-e1:{no:1,title:'Determination of HCl sample',type:'Acid-base titration',src:'teams',color:'#2456d6',img:['hn-2','hn-3','hn-4','hn-5'],
+e1:{no:1,title:'Determination of HCl sample',type:'Acid-base titration',src:'teams',color:'#2456d6',img:['hn-1','hn-2','hn-3','hn-4','hn-5'],
  idea:'عينة HCl (حمض قوي) بنعايرها ضد NaOH 0.1 N (قاعدة قوية) بمؤشر ph.ph. وبنكرر المعايرة 3 مرات على 3 عينات (10 ml كل مرة)، وبناخد متوسط القراءات (Mean)، وبيه نحسب التركيز.',
  principle:['NaOH + HCl → NaCl + H₂O <small>(basic) (acidic) (neutral, pH = 7)</small>','Titration 10 ml of the sample ≠ standard NaOH using ph.ph. indicator.','<b>E.P.ph.ph. ≡ HCl</b>'],
  eq:['NaOH + HCl → NaCl + H₂O <small>(basic) (acidic) (neutral, pH = 7)</small>'],
