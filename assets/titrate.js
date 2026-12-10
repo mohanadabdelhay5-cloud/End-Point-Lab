@@ -75,6 +75,7 @@ function benchDraw0(){const ex=T.ex;if(T.fi>=ex.flasks.length)return T.opts.done
  <div class="rigbox">${rigSVG({v:T.v,burEmpty:ph<3,flaskEmpty:ph===0,fill:c.fill,flash:flashing?T.flashC:null,drop:T.justAdded===1,stream:T.justAdded===2,showRead:train,swirl:T.justAdded,anim:T.anim,ph,hl:ph<2?'flask':ph===2?'bur':null,hlText:ph===0?'العينة هنا ↓':ph===1?'المؤشر هنا ↓':''})}</div></div>
  ${act}
  ${train&&ph>=2?`<details class="ladd"><summary>شوف ألوان المؤشر بالترتيب</summary>${ladder(f.ind,p,tit.kind==='base')}</details>`:''}
+ ${!T.opts.prac&&typeof CALC_AR!=='undefined'?lawsHTML():''}
  ${T.opts.prac?'':`<div class="bfoot"><button class="lnk" onclick="TMODE('${train?'exam':'train'}')">${train?'جرّب من غير مساعدة':'رجّع المساعدة'}</button><button class="lnk" onclick="bench('${T.key}',T.host,T.opts)">ابدأ من الأول</button></div>`}
  </div>`;T.lastFill=c.fill;T.anim=null;if(T.cnt){const a=T.cnt;T.cnt=null;const el=T.host.querySelector('.readv');if(el){const t0=performance.now(),d=a[2];const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=(a[0]+(a[1]-a[0])*e).toFixed(2)+' ml';if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}}T.justAdded=0}
 function explain(ph,f,c,d,flashing,train){const x=T.ex.flasks[T.fi],I=IND[f.ind],tt=T.ex.titrant,sn=SNAME[T.key],acid=tt.kind==='base';
@@ -111,10 +112,14 @@ function REC(){HOLD(0);const e=T.exp[T.fi],d=T.v-e;T.rec.push(T.v);if(T.opts.onR
  T.host.insertAdjacentHTML('beforeend',`<div class="card fbcard" style="margin-top:12px"><div class="row"><span class="pill ${q[1]}">${q[0]}</span><b class="en">E.P. = ${T.v.toFixed(2)} ml</b><span class="sub en">(expected ≈ ${e.toFixed(2)} ml · equivalence ${T.eqv[T.fi].toFixed(2)} ml)</span></div>
  <div style="margin-top:10px">${curveSVG(curve(T.ex,T.sm,Math.max(e*1.6,T.v+2)),Math.max(e*1.6,T.v+2),f.ind,T.v)}</div>
  <div class="verdict ${d>0.1?'bad':d<-0.1?'mid':'ok'}">${d>0.1?`${overMsg(indInfo(f.ind,tState(),T.v).label).replace(/<button[\s\S]*$/,'')}`:d<-0.1?'وقفت بدري شوية، اللون لسه مثبتش. عيد تاني، بسيطة.':'الله أكبر! 👏 شغلك حلو برده يا دكتور. وقفت في المكان الصح بالظبط.'}</div>
- <p class="sub" style="margin-top:6px">الخط المتقطع في الرسمة هو قراءتك، والشريط الملوّن هو مدى المؤشر.</p>
+ <p class="sub" style="margin-top:6px">الخط المتقطع في الرسمة هو قراءتك، والشريط الملوّن هو مدى المؤشر.</p><div class="lawhint">📝 اتسجّلت ✓ انزل تحت لقسم <b>«القوانين»</b> عشان تفهم هتكتب إيه وهتعمل إيه بالقانون.<button class="btn sm" onclick="SHOWLAWS()">وريني القوانين ↓</button></div>
  <div class="row" style="margin-top:8px">${Math.abs(d)>0.1?'<button class="btn" onclick="RETRY()">↺ عيد الفلاسك ده</button>':''}<button class="btn pri" onclick="NEXTF()">${T.fi<T.ex.flasks.length-1?'الفلاسك اللي بعده ←':'روح للحسابات ←'}</button></div></div>`);
  $$('.bench .ctl3 button, .bench .btn.pri.big').forEach(b=>b.disabled=true)}
 function overMsg(lab){return `<div class="xb"><b>ربنا يبارك… عيد تاني، بسيطة.</b></div><button class="btn sm retry" onclick="RETRY()">↺ عيد الفلاسك</button>`}
+function lawsHTML(){const R=T.rec,k=T.key,nm=k==='e1'?['1st reading','2nd reading','3rd reading']:T.ex.flasks.map((f,i)=>`E.P${i?'₂':'₁'} (${f.ind==='php'?'ph.ph.':'M.O.'})`);
+ const mine=`<div class="lmine"><b>قراءاتك لحد دلوقتي:</b><div class="en" dir="ltr" style="text-align:left">${nm.map((n,i)=>`<div>${n} = <b>${R[i]!=null?R[i].toFixed(2)+' ml':'……'}</b></div>`).join('')}${k==='e1'&&R.length===3?`<div>Mean = <b>${(R.reduce((a,b)=>a+b,0)/3).toFixed(2)} ml</b></div>`:''}</div></div>`;
+ return `<details class="laws" id="laws" ${T.lawsOpen?'open':''} ontoggle="T.lawsOpen=this.open"><summary>📝 القوانين: هتكتب إيه بالترتيب <small>(اختياري)</small></summary><div class="lawsb">${mine}<ol class="calcsteps">${CALC_AR[k].map(x=>`<li>${x}</li>`).join('')}</ol><div class="sub" style="font-size:12.5px">الحل كامل بأرقامك هيتكتب في الورقة تحت أول ما تخلّص كل القراءات.</div></div></details>`}
+function SHOWLAWS(){T.lawsOpen=true;let d=document.getElementById('laws');if(d){d.outerHTML=lawsHTML();d=document.getElementById('laws')}if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}}
 function JUMP(){if((T.ph||0)<3)return;const e=T.exp[T.fi],t=+(Math.ceil(e/0.05-1e-9)*0.05).toFixed(2);if(T.v>=t){toast('إنت وصلت أو عدّيت الـ End point خلاص');return}
  const pv=T.v;T.v=t;T.anim={pv,pfill:T.lastFill};T.cnt=[pv,T.v,900];T.pts.push([T.v,tState()]);T.sw=1;T.justAdded=2;T.react='⚡ وصلناك للـ End point على طول';benchDraw()}
 function RETRY(){if(T.rec.length>T.fi)T.rec.length=T.fi;if(T.opts.onRec)T.opts.onRec();T.v=0;T.ph=0;T.pts=[];T.react='';T.sc=0;benchDraw();T.host.scrollIntoView({behavior:'smooth',block:'start'})}
