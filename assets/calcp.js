@@ -4,15 +4,16 @@ let CP=null;
 const rr=(x,d)=>Math.round((x+(x>=0?1e-9:-1e-9))*Math.pow(10,d))/Math.pow(10,d);const r2=x=>rr(x,2).toFixed(2),fmt=(x,d=5)=>(rr(x,d)).toString();
 function rnd05(x){return +(Math.round(x/0.05)*0.05).toFixed(2)}
 function randData(k){const ex=EXPS[k],sm=ex.make(),eps=ex.flasks.map(f=>expectedEP(ex,sm,f.ind));
- if(k==='e1')return [rnd05(eps[0])];
+ if(k==='e1'){const b=rnd05(eps[0]);return [b,rnd05(b+(Math.random()<.5?0.05:0)),rnd05(b+(Math.random()<.5?-0.05:0.05))]}
  return eps.map(rnd05)}
 function buildSteps(k,R){const S=[];
  const ask=(ar,en,val,unit,tol,why,keys)=>S.push({ar,en,val,unit,tol,why,keys});const say=(ar,en,why)=>S.push({ar,en,why});
- if(k==='e1'){const m=R[0],F=36.5*0.1/1000,c=m*F*1000/10;
-  say('اكتب المعادلة في ورقتك.','For HCl:\nHCl + NaOH → NaCl + H₂O\n∴ 1 NaOH ≡ 1 HCl\n  (standard)  (sample)','يعني كل جزيء NaOH بيتعادل مع جزيء HCl واحد. عشان كده الرقم اللي في أول قانون F هو 1.');
-  ask('احسب F: اضرب 1 × 36.5 × 0.1، واقسم على 1000.','Equivalence factor (F):\neach ml of 0.1 N NaOH ≡ (1 × M.W. of HCl × 0.1) / 1000\n                      ≡ (1 × 36.5 × 0.1) / 1000',F,'g HCl',0.000006,'F معناه: كل 1 ml من الـ NaOH بيعادل كام جرام HCl. 36.5 = الوزن الجزيئي لـ HCl، و0.1 = تركيز الـ NaOH.','1 × 36.5 × 0.1 = ثم ÷ 1000 =');
-  ask('احسب التركيز: حط قراءة البيوريت مكان E.P₁، واضرب × F × 1000، واقسم على 10.',`Concentration:\nConcn. of HCl = (E.P₁ × F × 1000) / 10\n              = (${m.toFixed(2)} × ${fmt(F)} × 1000) / 10`,c,'g/L',Math.max(0.01,c*0.006),'E.P₁ = الرقم اللي قريته في البيوريت لما اللون قلب. والـ 10 = حجم العينة.',`${m.toFixed(2)} × ${fmt(F)} × 1000 = ثم ÷ 10 =`);
-  S.final=`E.P ph.ph. = ${m.toFixed(2)} ml\nConc. of HCl = ${rr(c,3).toFixed(3)} g/L`}
+ if(k==='e1'){const m=(R[0]+R[1]+R[2])/3,F=36.5*0.1/1000,c=(+r2(m))*F*1000/10;
+  say('اكتب المعادلة في ورقتك.','HCl + NaOH → NaCl + H₂O\n∴ 1 NaOH ≡ 1 HCl\n  (standard)  (sample)','يعني كل جزيء NaOH بيتعادل مع جزيء HCl واحد. عشان كده الرقم اللي قدام الـ HCl في قانون F هو 1.');
+  ask('احسب المتوسط (Mean): اجمع التلات قراءات، واقسم على 3.',`Mean = (${R[0].toFixed(2)} + ${R[1].toFixed(2)} + ${R[2].toFixed(2)}) / 3`,m,'ml',0.011,'التلات قراءات = عملت التجربة 3 مرات وكتبت رقم البيوريت كل مرة. المتوسط (Mean) هو اللي بيتحط مكان E.P₁ في القانون.',`${R[0].toFixed(2)} + ${R[1].toFixed(2)} + ${R[2].toFixed(2)} = ثم ÷ 3 =`);
+  ask('احسب F: اضرب 1 × 36.5 × 0.1، واقسم على 1000.','F = (1 × M.W. of HCl × 0.1) / 1000\nF = (1 × 36.5 × 0.1) / 1000',F,'g HCl',0.000006,'F معناه: كل 1 ml من الـ NaOH بيعادل كام جرام HCl. 36.5 = الوزن الجزيئي لـ HCl، و0.1 = تركيز الـ NaOH.','1 × 36.5 × 0.1 = ثم ÷ 1000 =');
+  ask('احسب التركيز: حط الـ Mean مكان E.P₁، واضرب × F × 1000، واقسم على 10.',`Concn. of HCl = (E.P₁ × F × 1000) / 10\n              = (${r2(m)} × ${fmt(F)} × 1000) / 10`,c,'g/L',Math.max(0.01,c*0.006),'ده الناتج النهائي: كام جرام HCl في اللتر. الـ 10 هي حجم العينة اللي حطيناه في الفلاسك.',`${r2(m)} × ${fmt(F)} × 1000 = ثم ÷ 10 =`);
+  S.final=`Results:\n  1st reading = ${R[0].toFixed(2)} ml\n  2nd reading = ${R[1].toFixed(2)} ml\n  3rd reading = ${R[2].toFixed(2)} ml\n  Mean        = ${r2(m)} ml\nConc. of HCl = ${rr(c,3).toFixed(3)} g/L`}
  if(k==='e2'){const [a,b]=R,co=2*(b-a),oh=b-co,F1=40*0.2/1000,F2=0.5*106*0.2/1000,c1=oh*F1*100,c2=co*F2*100;
   say('اكتب كل قراءة بتكافئ إيه.','E.P₁ (ph.ph.) ≡ OH⁻ + ½ CO₃²⁻\nE.P₂ (M.O.)   ≡ OH⁻ + CO₃²⁻','الـ ph.ph. بيقلب بدري (بعد الـ NaOH ونص الكربونات)، والـ M.O. بيقلب في الآخر (بعد الكل).');
   ask('حجم الكربونات: اطرح القراءة الأولى من التانية، واضرب الناتج × 2.',`CO₃²⁻ ≡ 2 (E.P₂ − E.P₁)\n      = 2 (${b.toFixed(2)} − ${a.toFixed(2)})`,co,'ml',0.011,'الفرق بين القراءتين = نص الكربونات بس، فبنضربه × 2.',`${b.toFixed(2)} − ${a.toFixed(2)} = ثم × 2 =`);
@@ -33,7 +34,7 @@ function buildSteps(k,R){const S=[];
  return S}
 const SHOWV=(x,u)=>u==='ml'?rr(x,2).toFixed(2):u==='g/L'?rr(x,3).toFixed(3):fmt(x,5);
 function modelText(k,R){const F=x=>fmt(x,5),T3=x=>rr(x,3).toFixed(3);
- if(k==='e1'){const m=R[0],f=0.00365,c=m*f*100;return `For HCl:
+ if(k==='e1'){const m=(R[0]+R[1]+R[2])/3,f=0.00365,c=(+r2(m))*f*100;return `For HCl:
   HCl + NaOH → NaCl + H₂O
   ∴ 1 NaOH ≡ 1 HCl
     (standard)  (sample)
@@ -43,14 +44,18 @@ Equivalence factor (F):
                         ≡ (1 × 36.5 × 0.1) / 1000
                         ≡ ${F(f)} g HCl
 
+Results:              E.P Ph.Ph
+  1st reading       = ${R[0].toFixed(2)} ml
+  2nd reading       = ${R[1].toFixed(2)} ml
+  3rd reading       = ${R[2].toFixed(2)} ml
+  Mean              = ${r2(m)} ml
+
 Concentration:
   Concn. of HCl = (E.P₁ × F × 1000) / 10
-                = (${m.toFixed(2)} × ${F(f)} × 1000) / 10
+                = (${r2(m)} × ${F(f)} × 1000) / 10
                 = ${T3(c)} g/L
 
-Results:
-  E.P ph.ph.   = ${m.toFixed(2)} ml
-  Conc. of HCl = ${T3(c)} g/L`}
+Conc. of HCl = ${T3(c)} g/L`}
  if(k==='e2'){const [a,b]=R,co=2*(b-a),oh=b-co,f1=0.008,f2=0.0106,c1=oh*f1*100,c2=co*f2*100;return `E.P₁ (ph.ph.) ≡ OH⁻ + ½ CO₃²⁻
 E.P₂ (M.O.)   ≡ OH⁻ + CO₃²⁻
 ∴ (E.P₂ − E.P₁) ≡ ½ CO₃²⁻
@@ -116,7 +121,7 @@ Results:
   E.P₂ = ${b.toFixed(2)} ml
   Concn. of HCl     = ${T3(c1)} g/L
   Concn. of CH₃COOH = ${T3(c2)} g/L`}
-function dataCard(k,R){const ex=EXPS[k],t=ex.titrant;const L=k==='e1'?[`E.P₁ (ph.ph.) = ${R[0].toFixed(2)} ml`]:[`E.P₁ (${ex.flasks[0].ind==='php'?'ph.ph.':'M.O.'}) = ${R[0].toFixed(2)} ml`,`E.P₂ (${ex.flasks[1].ind==='php'?'ph.ph.':'M.O.'}) = ${R[1].toFixed(2)} ml`];
+function dataCard(k,R){const ex=EXPS[k],t=ex.titrant;const L=k==='e1'?R.map((v,i)=>`${['1st','2nd','3rd'][i]} reading (E.P. ph.ph.) = ${v.toFixed(2)} ml`):[`E.P₁ (${ex.flasks[0].ind==='php'?'ph.ph.':'M.O.'}) = ${R[0].toFixed(2)} ml`,`E.P₂ (${ex.flasks[1].ind==='php'?'ph.ph.':'M.O.'}) = ${R[1].toFixed(2)} ml`];
  const mw=k==='e1'?['HCl = 36.5']:k==='e2'?['NaOH = 40','Na₂CO₃ = 106']:['HCl = 36.5','CH₃COOH = 60'];
  return `<div class="cdata"><div class="ar">📋 البيانات اللي معاك:</div><pre class="enb">${ex.title}\nSample = 10 ml\nIn burette: ${t.N} N ${t.name}\n${L.join('\n')}\nM.W.: ${mw.join(' · ')}</pre></div>`}
 function pageCalc(){const last=ST.get('lastrun',null);
@@ -125,7 +130,7 @@ function pageCalc(){const last=ST.get('lastrun',null);
  <button class="cpbig hot" onclick="CSTART('e1')"><b>▶ ابدأ (تجربة 1: HCl)</b><span>أرقام جاهزة لتجربة التيمز، وهنحسب سوا خطوة خطوة</span></button>
  ${last?`<button class="cpbig" onclick="CSTART('${last.k}',${JSON.stringify(last.rec)})"><b>🧪 احسب بأرقامك اللي طلعت في المعمل</b><span class="en" dir="ltr">Exp ${last.k.slice(1)} · ${last.rec.map(x=>x.toFixed(2)+' ml').join(' · ')}</span></button>`:''}
  <details class="more"><summary>تجارب تانية (من المذكرة)</summary><div class="row" style="margin-top:8px"><button class="btn" onclick="CSTART('e2')">تجربة 2: NaOH & Na₂CO₃</button><button class="btn" onclick="CSTART('e3')">تجربة 3: HCl & CH₃COOH</button></div></details>
- <p class="sub" style="margin-top:12px">💡 هات ورقة وقلم وآلة حاسبة قبل ما تبدأ.</p>`}
+ <p class="sub" style="margin-top:12px">💡 هات ورقة وقلم وآلة حاسبة قبل ما تبدأ.</p><p class="sub" style="font-size:12.5px">ℹ️ الموقع ده مساعدة للمذاكرة. المرجع الأساسي هو ملف التيمز وكلام المعيد في المعمل.</p>`}
 function CSTART(k,R){R=R&&R.length?R:randData(k);CP={k,R,S:buildSteps(k,R),i:0,ok:0,shown:0};cDraw()}
 function cDraw(){const {k,R,S,i}=CP;if(i>=S.length)return cEnd();const s=S[i];
  $('#app').innerHTML=`<div class="row" style="justify-content:space-between"><span class="pill">الخطوة ${i+1} من ${S.length}</span><button class="lnk" onclick="pageCalc()">رجوع</button></div>
@@ -148,5 +153,5 @@ function CSHOW(){const s=CP.S[CP.i];s.shown=1;$('#cfb').innerHTML=`<div class="f
 function cEnd(){const n=CP.S.filter(s=>s.val!=null).length,p=Math.round(CP.ok/n*100);
  $('#app').innerHTML=`<div class="card" style="text-align:center"><div style="font:800 50px var(--fe);color:${p>=80?'var(--ok)':p>=50?'var(--gold)':'var(--bad)'}">${CP.ok} / ${n}</div><h3>${p>=80?'جدع! اشرب شاي، بس متنساش في الامتحان ☕':'بسيطة، اشرب شاي وجرّب تاني ☕'}</h3></div>
  <div class="cstep"><div class="ar">📊 إجابتك ضد الإجابة الصح</div><div class="tbl" dir="ltr" style="margin-top:8px"><table><tr><th>Step</th><th>Your answer</th><th>Correct</th><th></th></tr>${CP.S.filter(x=>x.val!=null).map(x=>{let lab=(x.en.split('\n').find(l=>!/:\s*$/.test(l.trim()))||'').split('=')[0].trim();if(x.unit.startsWith('g '))lab='F ('+x.unit.replace('g ','')+')';const ok=x.first!=null&&Math.abs(x.first-x.val)<=x.tol,dp=x.unit.startsWith('g ')?5:3;return `<tr><td>${esc(lab)}</td><td>${x.first!=null?x.first:'—'}</td><td><b>${SHOWV(x.val,x.unit)}</b> ${x.unit}</td><td style="color:${ok?'var(--ok)':'var(--bad)'};font-weight:800">${ok?'✓':'✗'}</td></tr>`}).join('')}</table></div><div class="sub" style="font-size:12.5px;margin-top:6px">العمود «Your answer» هو أول رقم كتبته في كل خطوة.</div></div>
- <div class="cstep"><div class="ar">✅ الإجابة النموذجية بالحرف (اكتبها كده في الورقة تاخد الدرجة كاملة)</div><pre class="enb paper2">${esc(modelText(CP.k,CP.R))}</pre><div class="sub" style="font-size:12.5px;margin-top:6px">${CP.k==='e1'?'مكتوبة بنفس شكل ملف التيمز. الـ 36.5 هو الوزن الجزيئي لـ HCl (الملف كاتب M.W. of HCl).</div><div class="tip">📌 <b>ملحوظة مهمة:</b> ملف التيمز فيه جدول لـ 3 قراءات وMean. لو المعيد طلب 3 قراءات: اعمل نفس الخطوات 3 مرات، وحط الـ Mean مكان E.P₁. في المعمل والامتحان امشي على كلام المعيد.':'مكتوبة بنفس شكل مذكرة العملي.'}</div></div>
+ <div class="cstep"><div class="ar">✅ الإجابة النموذجية بالحرف (اكتبها كده في الورقة تاخد الدرجة كاملة)</div><pre class="enb paper2">${esc(modelText(CP.k,CP.R))}</pre><div class="sub" style="font-size:12.5px;margin-top:6px">${CP.k==='e1'?'مكتوبة بنفس شكل ملف التيمز. الـ 36.5 هو الوزن الجزيئي لـ HCl (الملف كاتب M.W. of HCl).':'مكتوبة بنفس شكل مذكرة العملي.'}</div>${CP.k==='e1'?`<div class="tip">📌 لازم <b>3 قراءات</b>: يعني تعيد نفس التجربة 3 مرات، كل مرة <bdi dir="ltr">10 ml</bdi> جديدة من نفس العينة في فلاسك نضيف، وتكتب رقم البيوريت كل مرة. بعدها تحسب الـ <b>Mean</b> (المجموع ÷ 3) وتحطه مكان E.P₁ في القانون.</div>`:''}<div class="sub" style="font-size:12px;margin-top:8px">ℹ️ الموقع ده مساعدة للمذاكرة. المرجع الأساسي هو ملف التيمز وكلام المعيد في المعمل.</div></div>
  <div class="row" style="margin-top:12px"><button class="btn pri" onclick="CSTART('${CP.k}')">تجربة عشوائية تانية</button><button class="btn" onclick="pageCalc()">رجوع</button><a class="btn" href="index.html#${CP.k}">على المعمل</a></div>`;scrollTo(0,0)}
