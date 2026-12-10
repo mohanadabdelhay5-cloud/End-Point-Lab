@@ -12,7 +12,7 @@ function buildSteps(k,R){const S=[];
   say('اكتب المعادلة في ورقتك.','HCl + NaOH → NaCl + H₂O\n∴ 1 NaOH ≡ 1 HCl\n  (standard)  (sample)','يعني كل جزيء NaOH بيتعادل مع جزيء HCl واحد. عشان كده الرقم اللي قدام الـ HCl في قانون F هو 1.');
   ask('احسب المتوسط (Mean): اجمع التلات قراءات، واقسم على 3.',`Mean = (${R[0].toFixed(2)} + ${R[1].toFixed(2)} + ${R[2].toFixed(2)}) / 3`,m,'ml',0.011,'الـ Mean هو الرقم اللي هيدخل في قانون التركيز بدل القراءات التلاتة.',`${R[0].toFixed(2)} + ${R[1].toFixed(2)} + ${R[2].toFixed(2)} = ثم ÷ 3 =`);
   ask('احسب F: اضرب 1 × 36.5 × 0.1، واقسم على 1000.','F = (1 × M.W. of HCl × 0.1) / 1000\nF = (1 × 36.5 × 0.1) / 1000',F,'g HCl',0.000006,'F معناه: كل 1 ml من الـ NaOH بيعادل كام جرام HCl. 36.5 = الوزن الجزيئي لـ HCl، و0.1 = تركيز الـ NaOH.','1 × 36.5 × 0.1 = ثم ÷ 1000 =');
-  ask('احسب التركيز: اضرب الـ Mean × F × 1000، واقسم على 10.',`Concn. of HCl = (E.P. × F × 1000) / 10\nConcn. = (${r2(m)} × ${fmt(F)} × 1000) / 10`,c,'g/L',Math.max(0.01,c*0.006),'ده الناتج النهائي: كام جرام HCl في اللتر. الـ 10 هي حجم العينة اللي حطيناه في الفلاسك.',`${r2(m)} × ${fmt(F)} × 1000 = ثم ÷ 10 =`);
+  ask('احسب التركيز: حط الـ Mean مكان E.P₁، واضرب × F × 1000، واقسم على 10.',`Concn. of HCl = (E.P₁ × F × 1000) / 10\n              = (${r2(m)} × ${fmt(F)} × 1000) / 10`,c,'g/L',Math.max(0.01,c*0.006),'ده الناتج النهائي: كام جرام HCl في اللتر. الـ 10 هي حجم العينة اللي حطيناه في الفلاسك.',`${r2(m)} × ${fmt(F)} × 1000 = ثم ÷ 10 =`);
   S.final=`Results:\n  1st reading = ${R[0].toFixed(2)} ml\n  2nd reading = ${R[1].toFixed(2)} ml\n  3rd reading = ${R[2].toFixed(2)} ml\n  Mean        = ${r2(m)} ml\nConc. of HCl = ${rr(c,3).toFixed(3)} g/L`}
  if(k==='e2'){const [a,b]=R,co=2*(b-a),oh=b-co,F1=40*0.2/1000,F2=0.5*106*0.2/1000,c1=oh*F1*100,c2=co*F2*100;
   say('اكتب كل قراءة بتكافئ إيه.','E.P₁ (ph.ph.) ≡ OH⁻ + ½ CO₃²⁻\nE.P₂ (M.O.)   ≡ OH⁻ + CO₃²⁻','الـ ph.ph. بيقلب بدري (بعد الـ NaOH ونص الكربونات)، والـ M.O. بيقلب في الآخر (بعد الكل).');
@@ -44,14 +44,14 @@ Equivalence factor (F):
                         ≡ (1 × 36.5 × 0.1) / 1000
                         ≡ ${F(f)} g HCl
 
-Results:              E.P ph.ph.
+Results:              E.P Ph.Ph
   1st reading       = ${R[0].toFixed(2)} ml
   2nd reading       = ${R[1].toFixed(2)} ml
   3rd reading       = ${R[2].toFixed(2)} ml
   Mean              = ${r2(m)} ml
 
 Concentration:
-  Concn. of HCl = (E.P.₁ × F × 1000) / 10
+  Concn. of HCl = (E.P₁ × F × 1000) / 10
                 = (${r2(m)} × ${F(f)} × 1000) / 10
                 = ${T3(c)} g/L
 
