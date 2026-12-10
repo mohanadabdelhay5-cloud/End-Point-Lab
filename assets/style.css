@@ -262,3 +262,5 @@ footer{background:transparent;border:0;padding:10px 0 26px}
 .onlye1 .oe-m{font-size:13.5px;color:#5b6573;margin-top:2px}
 .onlye1:active{transform:scale(.99)}
 .memebox{margin:12px auto 0;max-width:420px;padding:10px 14px;border-radius:14px;background:#fff8e1;border:1px dashed #e0a63a;font:700 15px/1.7 var(--fd)}
+.react{margin-top:8px;padding:10px 12px;border-radius:12px;background:#e8f6ef;border:1px solid #9fd8bd;color:#0b4f35;font-size:14px;line-height:1.8;animation:rin .35s ease}@keyframes rin{from{opacity:0;transform:translateY(-4px)}}
+.hlp{animation:hlp 1.4s ease-in-out infinite}@keyframes hlp{50%{opacity:.25}}
