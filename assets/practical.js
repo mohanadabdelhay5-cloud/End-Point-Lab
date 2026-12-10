@@ -14,11 +14,11 @@ function pagePractical(){const pre=location.hash.slice(1);if(['e1','e2','e3'].in
  ${h.length?`<div class="card" style="margin-top:16px"><h3>محاولاتك</h3>${h.slice(-8).reverse().map(x=>`<div class="row" style="margin-top:6px"><span class="pill ${x.p>=85?'ok':x.p>=60?'n':'bad'}">${x.p}%</span><span class="sub en">Exp ${x.k.slice(1)}</span><span class="sub">${new Date(x.t).toLocaleString('ar-EG')}</span></div>`).join('')}</div>`:''}`}
 function startPrac(k){const E=pickN(k),FL=k==='e1'?[E.flasks[0]]:E.flasks;PX={k,E,ans:{fl:E.flasks.map(()=>({}))},score:{}};
  const sel=(name,opts)=>`<div class="chips" data-n="${name}">${opts.map(o=>`<button type="button" class="chip en" dir="ltr" onclick="PSET('${name}',this)">${o}</button>`).join('')}</div>`;
- const fsec=(f,i)=>`<div class="card" style="margin-top:12px"><h3>${PX.k==='e1'?'كل فلاسك من التلاتة':'الفلاسك '+(i+1)} <span class="sub en">(10 ml sample)</span></h3>
+ const fsec=(f,i)=>`<div class="card" style="margin-top:12px"><h3>${PX.k==='e1'?'الفلاسك':'الفلاسك '+(i+1)} <span class="sub en">(10 ml sample)</span></h3>
  <label style="display:block;margin-top:10px"><b style="font-size:13.5px">المؤشر</b>${sel('ind'+i,['ph.ph.','M.O.'])}</label><label style="display:block;margin-top:12px"><b style="font-size:13.5px">عدد النقط</b>${sel('dr'+i,['2–3 drops','10 drops'])}</label>
  <label style="display:block;margin-top:12px"><b style="font-size:13.5px">لون الفلاسك قبل المعايرة</b>${sel('fr'+i,COLS)}</label><label style="display:block;margin-top:12px"><b style="font-size:13.5px">لون الـ End point</b>${sel('to'+i,COLS)}</label></div>`;
  const secs=[{t:'الـ Titrant',html:`<div class="card" style="margin-top:12px"><h3>الـ Titrant اللي في البيوريت</h3>${sel('tit',TITS)}</div>`},
-  ...FL.map((f,i)=>({t:k==='e1'?'الفلاسك (×3)':'الفلاسك '+(i+1),html:fsec(f,i)})),
+  ...FL.map((f,i)=>({t:k==='e1'?'الفلاسك':'الفلاسك '+(i+1),html:fsec(f,i)})),
   {t:'بيدل على إيه؟',html:`<div class="card" style="margin-top:12px"><h3>بيدل على إيه؟</h3><p class="sub">لكل فلاسك: الـ E.P. بتاعه بيكافئ إيه؟</p>${FL.map((f,i)=>`<label style="display:block;margin-top:10px"><b style="font-size:13.5px">الفلاسك ${i+1}</b>${sel('eq'+i,EQS[k].opts)}</label>`).join('')}
   <button class="btn pri" style="margin-top:16px;width:100%" onclick="PCHECK()">صحّح التجهيز وابدأ المعايرة ←</button></div>`}];
  $('#app').innerHTML=`<div class="shero mini-hero" style="background:linear-gradient(135deg,${EXT[k].color},${EXT[k].color}cc)"><span class="kicker" style="background:#ffffff26;border-color:#ffffff40;color:#fff">الامتحان العملي · الخطوة 1 من 3: التجهيز</span><h1 class="en" style="text-align:left;margin-top:8px">Exp.: ${E.title}</h1><p>اختار من دماغك من غير ما تبص في المذكرة.</p></div>${srcBanner(k)}${pager(secs)}`;

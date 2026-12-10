@@ -1,6 +1,6 @@
 /* © Mohanad Abdelhay — هذا العمل من صنع مهند عبدالحي، ولن تقدر على أن تأخذه سوى باستئذانه أولًا. */
 /* ONE-SCREEN LAB: pick experiment → bench + what to do now + the report sheet writing itself */
-const EQM={e1:['HCl','HCl','HCl'],e2:['OH⁻ + ½ CO₃²⁻','OH⁻ + CO₃²⁻'],e3:['HCl only','HCl + CH₃COOH']};
+const EQM={e1:['HCl'],e2:['OH⁻ + ½ CO₃²⁻','OH⁻ + CO₃²⁻'],e3:['HCl only','HCl + CH₃COOH']};
 let LK='e1';
 function pageMain(){const h=location.hash.slice(1);LK=['e1','e2','e3'].includes(h)?h:ST.get('lk','e1');
  $('#app').innerHTML=verseHTML()+`<div class="xpick">${EXN.map((x,i)=>`<button class="xp ${LK==x[0]?'on':''}" style="--c:${x[3]}" onclick="LKSET('${x[0]}')"><span class="en">Exp ${i+1}${i===0?' · Teams ✓':''}</span><b class="en">${x[1]}</b></button>`).join('')}</div>
@@ -16,7 +16,7 @@ function liveNow(){$('#nowbox').innerHTML='';return;const E=EXT[LK],fi=T.fi;if(f
  <div class="sub en" dir="ltr" style="text-align:left;margin-top:6px">E.P. ≡ <b>${EQM[LK][fi]}</b></div></div>`}
 function livePaper(){const E=EXT[LK],ex=EXPS[LK],R=T.rec;
  $('#paper').innerHTML=`<div class="paper"><div class="phd">Exp.: ${E.title}</div><div class="pl">Titrant: <b>${ex.titrant.N} N ${ex.titrant.name}</b> · Sample: <b>10 ml</b></div>
- ${ex.flasks.map((f,i)=>`<div class="pl ${i===R.length?'cur':''}">${LK==='e1'?['1st','2nd','3rd'][i]+' reading · ':''}${f.ind==='php'?'E.P.ph.ph.':'E.P.M.O.'} (${f.ind==='php'?'10 drops ph.ph.':'2 drops M.O.'}) = <b>${R[i]!=null?R[i].toFixed(2)+' ml':'<span class="bl">………</span>'}</b> <span class="cmt">≡ ${EQM[LK][i]}</span></div>`).join('')}
+ ${ex.flasks.map((f,i)=>`<div class="pl ${i===R.length?'cur':''}">${f.ind==='php'?'E.P.ph.ph.':'E.P.M.O.'} (${f.ind==='php'?'10 drops ph.ph.':'2 drops M.O.'}) = <b>${R[i]!=null?R[i].toFixed(2)+' ml':'<span class="bl">………</span>'}</b> <span class="cmt">≡ ${EQM[LK][i]}</span></div>`).join('')}
  <div class="pl" style="margin-top:6px">${R.length<ex.flasks.length?'<span class="bl">الحسابات هتتكتب هنا لوحدها أول ما تسجّل كل القراءات.</span>':''}</div><div id="calcout"></div></div>`}
 function liveDone(){ST.set('lastrun',{k:LK,rec:T.rec.slice()});livePaper();const box=document.createElement('div');sheet('<span></span>',box);$('#calcout').innerHTML=box.innerHTML;const ld=ST.get('labdone',{});ld[LK]=(ld[LK]||0)+1;ST.set('labdone',ld);
  T.host.innerHTML=`<div class="card bench" style="text-align:center"><h3>خلّصت التجربة ✓</h3><p class="sub" style="margin-top:6px">الحسابات اتكتبت في الورقة بقراءاتك، ومتقارنة بالتركيز الحقيقي.</p>
@@ -32,14 +32,15 @@ function drawers(){const E=EXT[LK];const d=(t,body,open)=>`<details class="drw" 
  ${d(E.src==='teams'?'سلايدات ملف التيمز':'صفحات المذكرة',`<div class="slides">${E.img.map(x=>`<figure onclick="zoom('img/${x}.jpg',${JSON.stringify(E.img.map(y=>'img/'+y+'.jpg')).replace(/"/g,"'")})"><img loading="lazy" src="img/${x}.jpg" alt=""><figcaption>${imgCap(x)}</figcaption></figure>`).join('')}</div>`)}
  <div class="row" style="margin-top:14px"><a class="btn pri" href="practical.html">الامتحان العملي</a><a class="btn" href="theory.html">الشرح والقوانين</a><a class="btn" href="review.html">مراجعة سريعة</a></div>`}
 
-function srcBanner(k){return EXT[k].src==='teams'?`<div class="srcb teams"><b>✓ من ملف التيمز: ده اللي هتشتغلوا عليه</b></div>`
+function srcBanner(k){return EXT[k].src==='teams'?`<div class="srcb teams"><b>✓ من ملف التيمز: ده اللي هتشتغلوا عليه</b><span>📌 الموقع بيدرّبك على قراءة واحدة. لو المعيد طلب 3 قراءات: كرر نفس الخطوات 3 مرات، وحط الـ Mean مكان E.P₁.</span></div>`
  :`<div class="srcb other"><b>من مذكرة العملي (مش من ملف التيمز)</b></div>`}
 
 const CALC_AR={
- e1:['<b>اعرف الأرقام:</b> الـ NaOH اللي في البيوريت تركيزه <b>0.1 N</b> (مكتوب في الملف). الـ HCl اللي في الفلاسك تركيزه <b>مجهول</b>، وهو ده اللي بنحسبه بالـ g/L. (الـ 0.2 N HCl ده في تجربة 2 بس، وهناك HCl هو اللي في البيوريت.)','<b>اكتب المعادلة:</b> HCl + NaOH → NaCl + H₂O. منها 1 NaOH (الـ standard) ≡ 1 HCl (الـ sample)، يعني a = 1.',
-  '<b>احسب F</b> (وزن الـ HCl اللي بيكافئ 1 ml من الـ NaOH): F = (1 × 36.5 × 0.1) ÷ 1000 = <b>0.00365 g</b>.',
-  '<b>اكتب التلات قراءات</b> في جدول الـ Results، واجمعهم واقسم على 3 عشان تطلع الـ <b>Mean</b>.',
-  '<b>احسب التركيز:</b> Concn. of HCl = (E.P₁ × F × 1000) ÷ 10، وحط الـ Mean مكان E.P₁. <b>مثال:</b> لو الـ Mean = 9.80 ml يبقى 9.80 × 0.00365 × 1000 ÷ 10 = <b>3.577 g/L</b>.'],
+ e1:['<b>اعرف الأرقام:</b> الـ NaOH اللي في البيوريت تركيزه <b>0.1 N</b> (مكتوب في الملف). الـ HCl اللي في الفلاسك تركيزه <b>مجهول</b>، وهو ده اللي بنحسبه بالـ g/L. (الـ 0.2 N HCl ده في تجربة 2 بس.)',
+  '<b>اكتب المعادلة:</b> HCl + NaOH → NaCl + H₂O. منها 1 NaOH (الـ standard) ≡ 1 HCl (الـ sample).',
+  '<b>احسب F:</b> each ml of 0.1 N NaOH ≡ (1 × 36.5 × 0.1) ÷ 1000 = <b>0.00365 g HCl</b>.',
+  '<b>احسب التركيز:</b> Concn. of HCl = (E.P₁ × F × 1000) ÷ 10، وE.P₁ = قراءة البيوريت. <b>مثال:</b> لو E.P₁ = 9.80 ml يبقى 9.80 × 0.00365 × 1000 ÷ 10 = <b>3.577 g/L</b>.',
+  '📌 <b>ملحوظة مهمة:</b> القانون محتاج رقم واحد بس (E.P₁)، والموقع بيدرّبك على قراءة واحدة. ملف التيمز فيه جدول لـ 3 قراءات وMean: لو المعيد طلب 3 قراءات، اعمل نفس الخطوات 3 مرات، وخد المتوسط (Mean) وحطه مكان E.P₁. في المعمل والامتحان امشي على كلام المعيد.'],
  e2:['<b>اعرف الأرقام:</b> الـ HCl اللي في البيوريت تركيزه <b>0.2 N</b>. الخليط اللي في الفلاسك (NaOH + Na₂CO₃) تركيزه <b>مجهول</b>، وهو اللي بنحسبه.','<b>اكتب القراءتين:</b> E.P₁ (ph.ph.) ≡ OH⁻ + ½ CO₃²⁻، و E.P₂ (M.O.) ≡ OH⁻ + CO₃²⁻.',
   '<b>حجم الكربونات</b> = 2 × (E.P₂ − E.P₁)، لأن الفرق بينهم هو نص الكربونات.',
   '<b>حجم الـ NaOH</b> = E.P₂ − حجم الكربونات.',
