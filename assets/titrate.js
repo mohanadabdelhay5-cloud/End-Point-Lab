@@ -66,9 +66,8 @@ function benchDraw0(){const ex=T.ex;if(T.fi>=ex.flasks.length)return T.opts.done
  const next=ph===0?`حط <bdi dir="ltr">10 ml</bdi> من العينة في الفلاسك`:ph===1?`ضيف ${I.drops==10?'10 نقط':'نقطتين'} <bdi dir="ltr">${I.name}</bdi> على العينة`:ph===2?`املأ البيوريت بـ <bdi dir="ltr">${tit.N} N ${tit.name}</bdi>`:(train?coach(ph,f,d,flashing):'نقّط وراقب لون الفلاسك');
  T.host.innerHTML=`<div class="bench card">
  <div class="bhead"><b>الفلاسك ${T.fi+1} من ${ex.flasks.length}</b><span class="en">${I.name}</span>${ph<3?`<span class="stepn">الخطوة ${ph+1} من 4</span>`:'<span class="stepn">المعايرة</span>'}</div>
- <div class="labrow"><div class="side"><div class="colchip2"><span class="sw" style="background:${c.fill}"></span><span><small>لون الفلاسك</small><b class="en">${esc(c.label)}</b></span></div>
- ${ph===3&&train?`<div class="readb2"><small>البيوريت</small><b class="en readv">${T.v.toFixed(2)} ml</b></div>`:''}
- <div class="say">${T.react?`<div class="done">${T.react}</div>`:''}${explain(ph,f,c,d,flashing,train)}</div></div>
+ <div class="stat"><span class="sw" style="background:${c.fill}"></span><span class="st1"><small>لون الفلاسك</small><b class="en">${esc(c.label)}</b></span>${ph===3&&train?`<span class="st2"><small>البيوريت</small><b class="en readv">${T.v.toFixed(2)} ml</b></span>`:''}</div>
+ <div class="labrow"><div class="side"><div class="say">${T.react?`<div class="done">${T.react}</div>`:''}${explain(ph,f,c,d,flashing,train)}</div></div>
  <div class="rigbox">${rigSVG({v:T.v,burEmpty:ph<3,flaskEmpty:ph===0,fill:c.fill,flash:flashing?T.flashC:null,drop:T.justAdded===1,stream:T.justAdded===2,showRead:train,swirl:T.justAdded,anim:T.anim,hl:ph<2?'flask':ph===2?'bur':null,hlText:ph===0?'العينة هنا ↓':ph===1?'المؤشر هنا ↓':''})}</div></div>
  ${act}
  ${train&&ph>=2?`<details class="ladd"><summary>شوف ألوان المؤشر بالترتيب</summary>${ladder(f.ind,p,tit.kind==='base')}</details>`:''}
@@ -76,15 +75,15 @@ function benchDraw0(){const ex=T.ex;if(T.fi>=ex.flasks.length)return T.opts.done
  </div>`;T.lastFill=c.fill;T.anim=null;if(T.cnt){const a=T.cnt;T.cnt=null;const el=T.host.querySelector('.readv');if(el){const t0=performance.now(),d=a[2];const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=(a[0]+(a[1]-a[0])*e).toFixed(2)+' ml';if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}}T.justAdded=0}
 function explain(ph,f,c,d,flashing,train){const x=T.ex.flasks[T.fi],I=IND[f.ind],tt=T.ex.titrant,sn=SNAME[T.key],acid=tt.kind==='base';
  const box=(ic,t,b)=>`<div class="xt"><span class="xi">${ic}</span><b>${t}</b></div><div class="xb">${b}</div>`;
- if(ph===0)return box('🧪','الخطوة 1: العينة',`اسحب <bdi dir="ltr">10 ml</bdi> من العينة (<bdi dir="ltr">${sn}</bdi>) بالـ <bdi dir="ltr">pipette</bdi>، وفضّيها في الفلاسك.`);
- if(ph===1)return box('💧','الخطوة 2: المؤشر',`المؤشر زي <b>جرس إنذار</b>: لونه بيتغير أول ما العينة تتعادل.<br>ضيف ${I.drops==10?'10 نقط':'نقطتين'} <bdi dir="ltr">${I.name}</bdi>.`);
- if(ph===2)return box('🧴','الخطوة 3: البيوريت',`البيوريت فيه الـ <bdi dir="ltr">${tt.name}</bdi> اللي ${acid?'هيعادل الحمض':'هيعادل القاعدة'} اللي في العينة.<br>بنملاه لحد <b>الصفر</b> عشان نعرف نزّلنا كام.`);
- if(!train)return box('🎯','المعايرة','نزّل وراقب لون الفلاسك. وقّف أول ما اللون يتغير ويثبت.');
+ if(ph===0)return box('🧪','العينة',`اسحب <bdi dir="ltr">10 ml</bdi> عينة بالـ <bdi dir="ltr">pipette</bdi> وحطها في الفلاسك.`);
+ if(ph===1)return box('💧','المؤشر',`ضيف ${I.drops==10?'10 نقط':'نقطتين'} <bdi dir="ltr">${I.name}</bdi>.<br>المؤشر <b>جرس إنذار</b>: بيغيّر لونه لما العينة تتعادل.`);
+ if(ph===2)return box('🧴','البيوريت',`املاه بالـ <bdi dir="ltr">${tt.name}</bdi> لحد <b>الصفر</b>، عشان تعرف نزّلت كام.`);
+ if(!train)return box('🎯','المعايرة','نزّل وراقب اللون. وقّف أول ما يتغير ويثبت.');
  const lab=c.label,to=/pink/i.test(x.to)?/pink/i:new RegExp(x.to.split(' ')[0],'i'),hit=to.test(lab);
- if(T.v===0)return box('🚿','الخطوة 4: المعايرة',`ابدأ بـ <b>دفعة</b> (<bdi dir="ltr">1 ml</bdi> مرة واحدة).<br>هتوقف لما اللون يبقى <b class="en">${esc(x.to.replace(/ persistent.*$/,''))}</b>.`);
- if(hit||d<-0.12){if(hit&&d>=-0.12)return box('🎯','وصلت!',`اللون بقى <b class="en">${esc(lab)}</b> وثبت.<br>ده الـ <b>End point</b>: دوس «سجّل».`);return overMsg(lab)}
- if(d>1)return box('⚗️','كمّل دفعات',`الـ <bdi dir="ltr">${tt.name}</bdi> لسه بيعادل العينة، واللون مااتغيرش.`);
- return box('⚠️','قرّبت جدًا!',flashing?'اللون ظهر واختفى = العينة قربت تخلص. من دلوقتي <b>نقطة نقطة</b>.':'كمّل <b>نقطة نقطة</b> وبص على اللون بعد كل نقطة.')}
+ if(T.v===0)return box('🚿','المعايرة',`ابدأ بـ <b>دفعة</b>.<br>هتوقف لما يبقى <b class="en">${esc(x.to.replace(/ persistent.*$/,'').replace(/^first /,''))}</b>.`);
+ if(hit||d<-0.12){if(hit&&d>=-0.12)return box('🎯','وصلت!',`اللون ثبت.<br>دوس <b>«سجّل»</b>.`);return overMsg(lab)}
+ if(d>1)return box('⚗️','كمّل دفعات','اللون لسه زي ما هو.');
+ return box('⚠️','قرّبت جدًا!',flashing?'اللون ظهر واختفى؟ كمّل <b>نقطة نقطة</b>.':'كمّل <b>نقطة نقطة</b>.')}
 function PHASE(){const p0=T.ph||0;const f=T.ex.flasks[T.fi],I=IND[f.ind],tt=T.ex.titrant;T.react=[`✓ العينة (<bdi dir="ltr">${SNAME[T.key]}</bdi>) بقت في الفلاسك`,`✓ المؤشر اتحط، واللون بقى %C%`,`✓ البيوريت اتملا لحد الصفر`][p0];T.anim={indName:I.name,fromEmpty:p0===0,indic:p0===1,fillBur:p0===2,pfill:T.lastFill,dropC:f.ind==='php'?'#f3f4f6':'#e7a33c'};T.ph=p0+1;benchDraw()}
 function coach(ph,f,d,flashing){const x=T.ex.flasks[T.fi];
  if(ph===0)return 'ابدأ بالعينة: دوس الزرار الأزرق.';
@@ -106,12 +105,12 @@ function REC(){HOLD(0);const e=T.exp[T.fi],d=T.v-e;T.rec.push(T.v);if(T.opts.onR
  const f=T.ex.flasks[T.fi];
  T.host.insertAdjacentHTML('beforeend',`<div class="card fbcard" style="margin-top:12px"><div class="row"><span class="pill ${q[1]}">${q[0]}</span><b class="en">E.P. = ${T.v.toFixed(2)} ml</b><span class="sub en">(expected ≈ ${e.toFixed(2)} ml · equivalence ${T.eqv[T.fi].toFixed(2)} ml)</span></div>
  <div style="margin-top:10px">${curveSVG(curve(T.ex,T.sm,Math.max(e*1.6,T.v+2)),Math.max(e*1.6,T.v+2),f.ind,T.v)}</div>
- <div class="verdict ${d>0.1?'bad':d<-0.1?'mid':'ok'}">${d>0.1?`${overMsg(indInfo(f.ind,tState(),T.v).label).replace(/<br><button[\s\S]*$/,'')}`:d<-0.1?'وقفت بدري شوية، اللون لسه مثبتش. عيد تاني، بسيطة.':'الله أكبر! 👏 شغلك حلو برده يا دكتور. وقفت في المكان الصح بالظبط.'}</div>
+ <div class="verdict ${d>0.1?'bad':d<-0.1?'mid':'ok'}">${d>0.1?`${overMsg(indInfo(f.ind,tState(),T.v).label).replace(/<button[\s\S]*$/,'')}`:d<-0.1?'وقفت بدري شوية، اللون لسه مثبتش. عيد تاني، بسيطة.':'الله أكبر! 👏 شغلك حلو برده يا دكتور. وقفت في المكان الصح بالظبط.'}</div>
  <p class="sub" style="margin-top:6px">الخط المتقطع في الرسمة هو قراءتك، والشريط الملوّن هو مدى المؤشر.</p>
  <div class="row" style="margin-top:8px">${Math.abs(d)>0.1?'<button class="btn" onclick="RETRY()">↺ عيد الفلاسك ده</button>':''}<button class="btn pri" onclick="NEXTF()">${T.fi<T.ex.flasks.length-1?'الفلاسك اللي بعده ←':'روح للحسابات ←'}</button></div></div>`);
- $$('.bench button').forEach(b=>b.disabled=true)}
-function overMsg(lab){const j=/pink/i.test(lab)?'الفلاسك بقى بمبي أكتر من فستان فرح 😂':/red/i.test(lab)?'الفلاسك احمرّ من الكسوف 😂 إنت نزّلت زيادة':/yellow/i.test(lab)?'الفلاسك بقى أصفر زي الكركم 😂':'اللون راح ومش راجع تاني 😂';
- return `<span class="joke">${j}</span><br>ربنا يبارك… عدّيت الـ End point. عيد تاني، بسيطة.<br><button class="btn sm retry" onclick="RETRY()">↺ عيد الفلاسك ده</button>`}
+ $$('.bench .ctl2 button, .bench .btn.pri.big').forEach(b=>b.disabled=true)}
+function overMsg(lab){const j=/pink/i.test(lab)?'زوّدت شوية، والبمبي غمق 😅':/red/i.test(lab)?'الفلاسك احمرّ من الكسوف 😂 إنت نزّلت زيادة':/yellow/i.test(lab)?'الفلاسك بقى أصفر زي الكركم 😂':'اللون راح ومش راجع تاني 😂';
+ return `<span class="joke">${j}</span><div class="xb">ربنا يبارك… عيد تاني، بسيطة.</div><button class="btn sm retry" onclick="RETRY()">↺ عيد الفلاسك</button>`}
 function RETRY(){if(T.rec.length>T.fi)T.rec.length=T.fi;if(T.opts.onRec)T.opts.onRec();T.v=0;T.ph=0;T.pts=[];T.react='';T.sc=0;benchDraw();T.host.scrollIntoView({behavior:'smooth',block:'start'})}
 function NEXTF(){T.react='';T.fi++;T.v=0;T.pts=[];T.sc=0;T.ph=0;benchDraw();T.host.scrollIntoView({behavior:'smooth',block:'start'})}
 function curveSVG(pts,vmax,ind,mark){const W=520,H=230,L=34,B=24,x=v=>L+v/vmax*(W-L-10),y=p=>H-B-p/14*(H-B-10);const r=IND[ind].range;
