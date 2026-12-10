@@ -11,18 +11,18 @@ function pagePractical(){const pre=location.hash.slice(1);if(['e1','e2','e3'].in
  <div class="card" style="margin-top:14px;text-align:center"><h3>اسحب تجربة عشوائية</h3><p class="sub">زي ما الدكتور بيوزّع التجارب في المعمل.</p><button class="btn pri" style="margin-top:10px" onclick="startPrac(shuf(['e1','e2','e3'])[0])">${ic('flask',18)} اسحب تجربة</button></div>
  <h2>أو اختار تجربة</h2><div class="grid g3">${EXN.map((x,i)=>`<button class="door" style="background:linear-gradient(140deg,${x[3]},${x[3]}bb);border:0;text-align:start;cursor:pointer" onclick="startPrac('${x[0]}')"><span class="di">${ic('flask',24)}</span><b class="en" style="direction:ltr;text-align:left">Exp ${i+1}</b><span class="en" style="direction:ltr;text-align:left;font-weight:700">${x[1]}</span></button>`).join('')}</div>
  ${h.length?`<div class="card" style="margin-top:16px"><h3>محاولاتك</h3>${h.slice(-8).reverse().map(x=>`<div class="row" style="margin-top:6px"><span class="pill ${x.p>=85?'ok':x.p>=60?'n':'bad'}">${x.p}%</span><span class="sub en">Exp ${x.k.slice(1)}</span><span class="sub">${new Date(x.t).toLocaleString('ar-EG')}</span></div>`).join('')}</div>`:''}`}
-function startPrac(k){const E=pickN(k);PX={k,E,ans:{fl:E.flasks.map(()=>({}))},score:{}};
+function startPrac(k){const E=pickN(k),FL=k==='e1'?[E.flasks[0]]:E.flasks;PX={k,E,ans:{fl:E.flasks.map(()=>({}))},score:{}};
  const sel=(name,opts)=>`<div class="chips" data-n="${name}">${opts.map(o=>`<button type="button" class="chip en" dir="ltr" onclick="PSET('${name}',this)">${o}</button>`).join('')}</div>`;
- const fsec=(f,i)=>`<div class="card" style="margin-top:12px"><h3>الفلاسك ${i+1} <span class="sub en">(10 ml sample)</span></h3>
+ const fsec=(f,i)=>`<div class="card" style="margin-top:12px"><h3>${PX.k==='e1'?'كل فلاسك من التلاتة':'الفلاسك '+(i+1)} <span class="sub en">(10 ml sample)</span></h3>
  <label style="display:block;margin-top:10px"><b style="font-size:13.5px">المؤشر</b>${sel('ind'+i,['ph.ph.','M.O.'])}</label><label style="display:block;margin-top:12px"><b style="font-size:13.5px">عدد النقط</b>${sel('dr'+i,['2–3 drops','10 drops'])}</label>
  <label style="display:block;margin-top:12px"><b style="font-size:13.5px">لون الفلاسك قبل المعايرة</b>${sel('fr'+i,COLS)}</label><label style="display:block;margin-top:12px"><b style="font-size:13.5px">لون الـ End point</b>${sel('to'+i,COLS)}</label></div>`;
  const secs=[{t:'الـ Titrant',html:`<div class="card" style="margin-top:12px"><h3>الـ Titrant اللي في البيوريت</h3>${sel('tit',TITS)}</div>`},
-  ...E.flasks.map((f,i)=>({t:'الفلاسك '+(i+1),html:fsec(f,i)})),
-  {t:'بيدل على إيه؟',html:`<div class="card" style="margin-top:12px"><h3>بيدل على إيه؟</h3><p class="sub">لكل فلاسك: الـ E.P. بتاعه بيكافئ إيه؟</p>${E.flasks.map((f,i)=>`<label style="display:block;margin-top:10px"><b style="font-size:13.5px">الفلاسك ${i+1}</b>${sel('eq'+i,EQS[k].opts)}</label>`).join('')}
+  ...FL.map((f,i)=>({t:k==='e1'?'الفلاسك (×3)':'الفلاسك '+(i+1),html:fsec(f,i)})),
+  {t:'بيدل على إيه؟',html:`<div class="card" style="margin-top:12px"><h3>بيدل على إيه؟</h3><p class="sub">لكل فلاسك: الـ E.P. بتاعه بيكافئ إيه؟</p>${FL.map((f,i)=>`<label style="display:block;margin-top:10px"><b style="font-size:13.5px">الفلاسك ${i+1}</b>${sel('eq'+i,EQS[k].opts)}</label>`).join('')}
   <button class="btn pri" style="margin-top:16px;width:100%" onclick="PCHECK()">صحّح التجهيز وابدأ المعايرة ←</button></div>`}];
  $('#app').innerHTML=`<div class="shero mini-hero" style="background:linear-gradient(135deg,${EXT[k].color},${EXT[k].color}cc)"><span class="kicker" style="background:#ffffff26;border-color:#ffffff40;color:#fff">الامتحان العملي · الخطوة 1 من 3: التجهيز</span><h1 class="en" style="text-align:left;margin-top:8px">Exp.: ${E.title}</h1><p>اختار من دماغك من غير ما تبص في المذكرة.</p></div>${pager(secs)}`;
  history.replaceState(null,'','practical.html');PG.i=0;pgInit();scrollTo(0,0)}
-const EQS={e1:{opts:['HCl','½ HCl','No E.P.'],ok:['HCl','HCl']},
+const EQS={e1:{opts:['HCl','½ HCl','No E.P.'],ok:['HCl','HCl','HCl']},
  e2:{opts:['OH⁻ + ½ CO₃²⁻','OH⁻ + CO₃²⁻','½ CO₃²⁻ only','OH⁻ only'],ok:['OH⁻ + ½ CO₃²⁻','OH⁻ + CO₃²⁻']},
  e3:{opts:['HCl only','HCl + CH₃COOH','CH₃COOH only'],ok:['HCl only','HCl + CH₃COOH']}};
 function PSET(n,b){PX.ans[n]=b.textContent;b.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));const sec=b.closest('.pgsec');if(sec&&PG&&+sec.dataset.i<PG.secs.length-1&&[...sec.querySelectorAll('.chips')].every(c=>c.querySelector('.chip.on')))setTimeout(()=>pgGo(PG.i+1),350)}
@@ -30,7 +30,7 @@ function trueFlask(f){const ind=f.ind=='php'?'ph.ph.':'M.O.',dr=f.ind=='php'?'10
 function PCHECK(){document.body.classList.remove('haspg');const {k,E,ans}=PX,tit=E.titrant.N+' N '+E.titrant.name;const rows=[];let ok=0,n=0;
  const chk=(lab,mine,right)=>{n++;const r=mine===right;if(r)ok++;rows.push(`<tr><td>${lab}</td><td style="color:${r?'var(--ok)':'var(--bad)'}">${mine||'—'} ${r?'✓':'✗'}</td><td>${right}</td></tr>`)};
  chk('Titrant',ans.tit,tit);
- E.flasks.forEach((f,i)=>{const t=trueFlask(f);chk(`Flask ${i+1} indicator`,ans['ind'+i],t.ind);chk(`Flask ${i+1} drops`,ans['dr'+i],t.dr);chk(`Flask ${i+1} before`,ans['fr'+i],t.fr);chk(`Flask ${i+1} E.P. color`,ans['to'+i],t.to);chk(`Flask ${i+1} ≡`,ans['eq'+i],EQS[k].ok[i])});
+ (k==='e1'?[E.flasks[0]]:E.flasks).forEach((f,i)=>{const t=trueFlask(f);chk(`Flask ${i+1} indicator`,ans['ind'+i],t.ind);chk(`Flask ${i+1} drops`,ans['dr'+i],t.dr);chk(`Flask ${i+1} before`,ans['fr'+i],t.fr);chk(`Flask ${i+1} E.P. color`,ans['to'+i],t.to);chk(`Flask ${i+1} ≡`,ans['eq'+i],EQS[k].ok[i])});
  PX.score.prep=[ok,n];
  $('#app').innerHTML=`<div class="card"><div class="row"><span class="pill ${ok==n?'ok':ok>=n*.7?'n':'bad'}">التجهيز: ${ok} من ${n}</span><h3>تصحيح التجهيز</h3></div>
  <div class="tbl" dir="ltr" style="margin-top:10px"><table><tr><th>Item</th><th>Your answer</th><th>Correct</th></tr>${rows.join('')}</table></div>
@@ -38,7 +38,7 @@ function PCHECK(){document.body.classList.remove('haspg');const {k,E,ans}=PX,tit
  <div class="kicker" style="margin-top:16px">الخطوة 2 من 3 · المعايرة</div><div id="prbench" style="margin-top:8px"></div>`;
  bench(k,$('#prbench'),{prac:1,done:PCALC});scrollTo(0,0)}
 function PCALC(){const {k,E}=PX,R=T.rec;sheet('',document.createElement('div'));const res=T.res;PX.res=res;PX.rec=[...R];PX.exp=[...T.exp];
- const parts=k=='e1'?[res[0][0],res[1][0]]:[res[0][0],res[1][0]];
+ const parts=res.map(r=>r[0]);
  $('#app').innerHTML=`<div class="kicker">الخطوة 3 من 3 · الحسابات</div><h1 style="margin-top:8px">احسب بإيدك</h1>
  <div class="card" style="margin-top:12px"><h3>قراءاتك</h3>${E.flasks.map((f,i)=>`<div class="fact"><span class="n en">${f.ind=='php'?'ph.ph.':'M.O.'}</span><span class="en" dir="ltr">E.P. = ${R[i].toFixed(2)} ml</span></div>`).join('')}
  <p class="sub" style="margin-top:8px">هات ورقة وقلم واحسب زي الامتحان (F الأول، وبعدين التركيز). المسموح بيه الأوزان الجزيئية: HCl 36.5 · NaOH 40 · Na₂CO₃ 106 · CH₃COOH 60.</p></div>

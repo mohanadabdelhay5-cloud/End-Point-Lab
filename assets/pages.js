@@ -1,7 +1,7 @@
 /* © Mohanad Abdelhay — هذا العمل من صنع مهند عبدالحي */
 const IMGS=['m-071','m-072','m-073','m-074','m-075','m-076','m-077','m-078','m-079','m-080','m-081','m-082','m-083','m-084','m-085','m-086','m-087','m-088','m-089','m-090','m-091','m-092','m-093','m-094','m-095','m-096','m-097','m-098','m-099'];
-const LIMGS=['l6-02','l6-03','l6-04','l6-05','l6-06','l6-07','l6-08','l6-09','l6-10','l6-11','l6-12','l6-13','l78-03','l78-04','l78-05','l78-06','l78-07','l78-08','l78-09','l78-10','l78-11','l78-12','l78-13','l9-02','l9-03','l9-04','l9-05','l9-06','l9-07','l9-08','l9-09'];
-const imgCap=x=>x.startsWith('m-')?'Manual p. '+(+x.slice(2)-6):x.startsWith('l6')?'Lec 6 · slide '+(+x.slice(3)):x.startsWith('l78')?'Lec 7&8 · slide '+(+x.slice(4)):'Lec 9 · slide '+(+x.slice(3));
+const LIMGS=['hn-2','hn-3','hn-4','hn-5','l6-02','l6-03','l6-04','l6-05','l6-06','l6-07','l6-08','l6-09','l6-10','l6-11','l6-12','l6-13','l78-03','l78-04','l78-05','l78-06','l78-07','l78-08','l78-09','l78-10','l78-11','l78-12','l78-13','l9-02','l9-03','l9-04','l9-05','l9-06','l9-07','l9-08','l9-09'];
+const imgCap=x=>x.startsWith('hn-')?'Lab slides · HCl ≠ NaOH · '+x.slice(3):x.startsWith('m-')?'Manual p. '+(+x.slice(2)-6):x.startsWith('l6')?'Lec 6 · slide '+(+x.slice(3)):x.startsWith('l78')?'Lec 7&8 · slide '+(+x.slice(4)):'Lec 9 · slide '+(+x.slice(3));
 const EXN=[['e1','HCl sample','Direct titration','#2456d6'],['e2','NaOH & Na₂CO₃ mixture','Two-indicators titration','#7c3aed'],['e3','HCl & CH₃COOH mixture','Two-indicators titration','#c2410c']];
 function verseHTML(){return `<div class="verse vwait" id="verse"><div class="salla">صلِّ على النبي ﷺ</div><div class="ayah"><span class="orn">﴿</span> وَقُل رَّبِّ زِدْنِي عِلْمًا <span class="orn">﴾</span></div><div class="vref">سورة طه · ١١٤</div></div>`}
 function showVerse(){try{Promise.race([Promise.all([document.fonts.load('40px "Amiri Quran"','وَقُل رَّبِّ'),document.fonts.load('700 18px Amiri','صلِّ')]),new Promise(r=>setTimeout(r,1400))]).then(()=>{const v=$('#verse');if(v)v.classList.remove('vwait')},()=>{const v=$('#verse');if(v)v.classList.remove('vwait')})}catch(e){const v=$('#verse');if(v)v.classList.remove('vwait')}}
@@ -56,12 +56,12 @@ function pageLabs(){const done=ST.get('labdone',{});$('#app').innerHTML=`<h1>ا�
  <h2>المقارنة في جدول واحد</h2>${cmpTable()}`}
 function cmpTable(){return `<div class="tbl cmp" dir="ltr"><table><tr><th></th><th>Exp 1: HCl</th><th>Exp 2: NaOH & Na₂CO₃</th><th>Exp 3: HCl & CH₃COOH</th></tr>
  <tr><td>Type</td><td>Direct</td><td>Two-indicators (+ displacement)</td><td>Two-indicators</td></tr>
- <tr><td>Sample</td><td>10 ml HCl</td><td>10 ml mixture (× 2 flasks)</td><td>10 ml mixture (× 2 flasks)</td></tr>
+ <tr><td>Sample</td><td>10 ml HCl (× 3 readings)</td><td>10 ml mixture (× 2 flasks)</td><td>10 ml mixture (× 2 flasks)</td></tr>
  <tr><td>Titrant (burette)</td><td>0.1 N NaOH</td><td>0.2 N HCl</td><td>0.1 N NaOH</td></tr>
  <tr><td>ph.ph. (10 drops)</td><td>Colorless → first pink (30 sec)</td><td>Pink → Colorless · ≡ OH⁻ + ½ CO₃²⁻</td><td>Colorless → first pink (30 sec) · ≡ HCl + CH₃COOH</td></tr>
- <tr><td>M.O. (2 drops)</td><td>Red → Orange</td><td>Yellow → Orange · ≡ OH⁻ + CO₃²⁻</td><td>Red → Orange · ≡ HCl only</td></tr>
+ <tr><td>M.O. (2 drops)</td><td>— (ph.ph. only, Mean of 3)</td><td>Yellow → Orange · ≡ OH⁻ + CO₃²⁻</td><td>Red → Orange · ≡ HCl only</td></tr>
  <tr><td>Key equation</td><td>1 NaOH ≡ 1 HCl</td><td>CO₃²⁻ ≡ 2(E.P₂ − E.P₁) · OH⁻ ≡ E.P₂ − 2(E.P₂ − E.P₁)</td><td>CH₃COOH ≡ E.P₂ − E.P₁</td></tr>
- <tr><td>Which E.P. is bigger?</td><td>Same (≈)</td><td>E.P.M.O. &gt; E.P.ph.ph.</td><td>E.P.M.O. &lt; E.P.ph.ph.</td></tr></table></div>`}
+ <tr><td>Which E.P. is bigger?</td><td>3 close readings → Mean</td><td>E.P.M.O. &gt; E.P.ph.ph.</td><td>E.P.M.O. &lt; E.P.ph.ph.</td></tr></table></div>`}
 function pageExp(k){const E=EXT[k];window.ZS=E.img.map(x=>'img/'+x+'.jpg');
  const fl=E.flasks.map(f=>`<div class="card" style="margin-top:10px"><h3 class="en" style="text-align:left">${f.h}</h3>${f.pre?`<p class="en" style="text-align:left;font:500 14.5px var(--fe);margin-top:4px">${f.pre}</p>`:''}<ol class="en" style="text-align:left;padding-left:22px;margin-top:6px;font:500 15px/1.8 var(--fe)">${f.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
   <div class="row" style="margin-top:8px"><span class="sub">Color change at E.P.:</span><span class="swatch"><i style="background:${f.sw[0]}"></i>${f.ec[0]}</span><b>→</b><span class="swatch"><i style="background:${f.sw[1]}"></i>${f.ec[1]}</span></div></div>`).join('');
