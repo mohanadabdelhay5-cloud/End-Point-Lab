@@ -8,7 +8,7 @@ function pageMain(){const h=location.hash.slice(1);LK=['e1','e2','e3'].includes(
  <div id="drawers"></div>`;showVerse();LKSET(LK,1)}
 function LKSET(k,first){LK=k;ST.set('lk',k);if(!first)history.replaceState(null,'','#'+k);$$('.xp').forEach((b,i)=>b.classList.toggle('on',EXN[i][0]===k));
  $('#srcb').innerHTML=srcBanner(k);bench(k,$('#benchhost'),{onDraw:liveNow,onRec:livePaper,done:liveDone});livePaper();drawers()}
-function liveNow(){const E=EXT[LK],fi=T.fi;if(fi>=E.flasks.length){$('#nowbox').innerHTML='';return}const f=E.flasks[fi],x=EXPS[LK].flasks[fi],ex=EXPS[LK],pAt=v=>pHof(ex.state(T.sm,v),10+v),c0=indInfo(x.ind,pAt(0),0),e=T.exp[fi]+0.02,c1=indInfo(x.ind,pAt(e),e);
+function liveNow(){$('#nowbox').innerHTML='';return;const E=EXT[LK],fi=T.fi;if(fi>=E.flasks.length){$('#nowbox').innerHTML='';return}const f=E.flasks[fi],x=EXPS[LK].flasks[fi],ex=EXPS[LK],pAt=v=>pHof(ex.state(T.sm,v),10+v),c0=indInfo(x.ind,pAt(0),0),e=T.exp[fi]+0.02,c1=indInfo(x.ind,pAt(e),e);
  $('#nowbox').innerHTML=`<div class="nowc" style="--c:${E.color}"><div class="row"><span class="pill" style="background:${E.color};color:#fff">دلوقتي</span><b class="en">${esc(x.label.split('·')[0])}</b></div>
  <details class="nsteps"><summary>الخطوات</summary><ol class="en">${f.steps.map(s=>`<li>${s}</li>`).join('')}</ol></details>
  <div class="row" style="margin-top:6px"><span class="sub">وقّف لما اللون يقلب:</span><span dir="ltr" style="display:inline-flex;gap:6px;align-items:center"><span class="swatch"><i style="background:${c0.fill}"></i>${c0.label}</span><b>→</b><span class="swatch"><i style="background:${c1.fill}"></i>${/pink/i.test(x.to)?"first pink (persistent 30 sec)":c1.label}</span></span></div>
@@ -31,8 +31,8 @@ function drawers(){const E=EXT[LK];const d=(t,body,open)=>`<details class="drw" 
  ${d(E.src==='teams'?'سلايدات ملف التيمز':'صفحات المذكرة',`<div class="slides">${E.img.map(x=>`<figure onclick="zoom('img/${x}.jpg',${JSON.stringify(E.img.map(y=>'img/'+y+'.jpg')).replace(/"/g,"'")})"><img loading="lazy" src="img/${x}.jpg" alt=""><figcaption>${imgCap(x)}</figcaption></figure>`).join('')}</div>`)}
  <div class="row" style="margin-top:14px"><a class="btn pri" href="practical.html">الامتحان العملي</a><a class="btn" href="theory.html">الشرح والقوانين</a><a class="btn" href="review.html">مراجعة سريعة</a></div>`}
 
-function srcBanner(k){return EXT[k].src==='teams'?`<div class="srcb teams"><b>✓ التجربة دي من ملف التيمز (HCl ≠ NaOH)</b><span>ده الملف الرسمي اللي غالبًا هتشتغلوا عليه في المعمل. الخطوات والقوانين وجدول الـ Results هنا بالحرف منه.</span></div>`
- :`<div class="srcb other"><b>التجربة دي من مصادر الموقع (مش من ملف التيمز)</b><span>مكتوبة من مذكرة العملي (Practical neutralization titrations) ومحاضرات Acid-base titration، للمذاكرة. ملف التيمز فيه تجربة HCl ≠ NaOH بس.</span></div>`}
+function srcBanner(k){return EXT[k].src==='teams'?`<div class="srcb teams"><b>✓ من ملف التيمز: ده اللي هتشتغلوا عليه</b></div>`
+ :`<div class="srcb other"><b>من مذكرة العملي (مش من ملف التيمز)</b></div>`}
 
 const CALC_AR={
  e1:['<b>اكتب المعادلة:</b> HCl + NaOH → NaCl + H₂O. منها 1 NaOH (الـ standard) ≡ 1 HCl (الـ sample)، يعني a = 1.',

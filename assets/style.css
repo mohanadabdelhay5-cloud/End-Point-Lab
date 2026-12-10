@@ -264,3 +264,13 @@ footer{background:transparent;border:0;padding:10px 0 26px}
 .memebox{margin:12px auto 0;max-width:420px;padding:10px 14px;border-radius:14px;background:#fff8e1;border:1px dashed #e0a63a;font:700 15px/1.7 var(--fd)}
 .react{margin-top:8px;padding:10px 12px;border-radius:12px;background:#e8f6ef;border:1px solid #9fd8bd;color:#0b4f35;font-size:14px;line-height:1.8;animation:rin .35s ease}@keyframes rin{from{opacity:0;transform:translateY(-4px)}}
 .hlp{animation:hlp 1.4s ease-in-out infinite}@keyframes hlp{50%{opacity:.25}}
+/* simpler bench */
+.bhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bhead b{font:800 17px var(--fd)}.bhead .en{font:700 13px var(--fe);background:#f1efe9;padding:2px 9px;border-radius:999px}
+.bhead .stepn{margin-inline-start:auto;font:700 12.5px var(--fd);color:#fff;background:var(--ink);padding:4px 10px;border-radius:999px}
+.say{margin-top:10px;padding:12px 14px;border-radius:16px;background:#eef4ff;border:1.5px solid #bcd0f7}
+.say .done{font:700 13.5px var(--fd);color:#12865a;margin-bottom:4px}
+.say .next{font:800 17px/1.7 var(--fd);color:#16202c}
+.say .next b{color:#1d4ed8}
+.ladd{margin-top:10px;border:1px solid var(--ln);border-radius:14px;background:#fff}.ladd summary{cursor:pointer;padding:10px 12px;font:700 14px var(--fd);color:var(--mut)}.ladd .ladder{border:0;margin-top:0}
+.bfoot{display:flex;justify-content:space-between;margin-top:12px}.lnk{background:none;border:0;color:var(--mut);font:700 13px var(--fd);text-decoration:underline;cursor:pointer;padding:6px}
+.srcb{padding:8px 12px}
