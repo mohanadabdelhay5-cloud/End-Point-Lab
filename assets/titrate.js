@@ -111,8 +111,7 @@ function REC(){HOLD(0);const e=T.exp[T.fi],d=T.v-e;T.rec.push(T.v);if(T.opts.onR
  <p class="sub" style="margin-top:6px">الخط المتقطع في الرسمة هو قراءتك، والشريط الملوّن هو مدى المؤشر.</p>
  <div class="row" style="margin-top:8px">${Math.abs(d)>0.1?'<button class="btn" onclick="RETRY()">↺ عيد الفلاسك ده</button>':''}<button class="btn pri" onclick="NEXTF()">${T.fi<T.ex.flasks.length-1?'الفلاسك اللي بعده ←':'روح للحسابات ←'}</button></div></div>`);
  $$('.bench .ctl2 button, .bench .btn.pri.big').forEach(b=>b.disabled=true)}
-function overMsg(lab){const j=/pink/i.test(lab)?'زوّدت شوية، والبمبي غمق 😅':/red/i.test(lab)?'الفلاسك احمرّ من الكسوف 😂 إنت نزّلت زيادة':/yellow/i.test(lab)?'الفلاسك بقى أصفر زي الكركم 😂':'اللون راح ومش راجع تاني 😂';
- return `<span class="joke">${j}</span><div class="xb">ربنا يبارك… عيد تاني، بسيطة.</div><button class="btn sm retry" onclick="RETRY()">↺ عيد الفلاسك</button>`}
+function overMsg(lab){return `<div class="xb"><b>ربنا يبارك… عيد تاني، بسيطة.</b></div><button class="btn sm retry" onclick="RETRY()">↺ عيد الفلاسك</button>`}
 function RETRY(){if(T.rec.length>T.fi)T.rec.length=T.fi;if(T.opts.onRec)T.opts.onRec();T.v=0;T.ph=0;T.pts=[];T.react='';T.sc=0;benchDraw();T.host.scrollIntoView({behavior:'smooth',block:'start'})}
 function NEXTF(){T.react='';T.fi++;T.v=0;T.pts=[];T.sc=0;T.ph=0;benchDraw();T.host.scrollIntoView({behavior:'smooth',block:'start'})}
 function curveSVG(pts,vmax,ind,mark){const W=520,H=230,L=34,B=24,x=v=>L+v/vmax*(W-L-10),y=p=>H-B-p/14*(H-B-10);const r=IND[ind].range;
