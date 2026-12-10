@@ -20,7 +20,7 @@ function startPrac(k){const E=pickN(k),FL=k==='e1'?[E.flasks[0]]:E.flasks;PX={k,
   ...FL.map((f,i)=>({t:k==='e1'?'الفلاسك (×3)':'الفلاسك '+(i+1),html:fsec(f,i)})),
   {t:'بيدل على إيه؟',html:`<div class="card" style="margin-top:12px"><h3>بيدل على إيه؟</h3><p class="sub">لكل فلاسك: الـ E.P. بتاعه بيكافئ إيه؟</p>${FL.map((f,i)=>`<label style="display:block;margin-top:10px"><b style="font-size:13.5px">الفلاسك ${i+1}</b>${sel('eq'+i,EQS[k].opts)}</label>`).join('')}
   <button class="btn pri" style="margin-top:16px;width:100%" onclick="PCHECK()">صحّح التجهيز وابدأ المعايرة ←</button></div>`}];
- $('#app').innerHTML=`<div class="shero mini-hero" style="background:linear-gradient(135deg,${EXT[k].color},${EXT[k].color}cc)"><span class="kicker" style="background:#ffffff26;border-color:#ffffff40;color:#fff">الامتحان العملي · الخطوة 1 من 3: التجهيز</span><h1 class="en" style="text-align:left;margin-top:8px">Exp.: ${E.title}</h1><p>اختار من دماغك من غير ما تبص في المذكرة.</p></div>${pager(secs)}`;
+ $('#app').innerHTML=`<div class="shero mini-hero" style="background:linear-gradient(135deg,${EXT[k].color},${EXT[k].color}cc)"><span class="kicker" style="background:#ffffff26;border-color:#ffffff40;color:#fff">الامتحان العملي · الخطوة 1 من 3: التجهيز</span><h1 class="en" style="text-align:left;margin-top:8px">Exp.: ${E.title}</h1><p>اختار من دماغك من غير ما تبص في المذكرة.</p></div>${srcBanner(k)}${pager(secs)}`;
  history.replaceState(null,'','practical.html');PG.i=0;pgInit();scrollTo(0,0)}
 const EQS={e1:{opts:['HCl','½ HCl','No E.P.'],ok:['HCl','HCl','HCl']},
  e2:{opts:['OH⁻ + ½ CO₃²⁻','OH⁻ + CO₃²⁻','½ CO₃²⁻ only','OH⁻ only'],ok:['OH⁻ + ½ CO₃²⁻','OH⁻ + CO₃²⁻']},

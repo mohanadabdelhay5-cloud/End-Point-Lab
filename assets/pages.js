@@ -54,8 +54,8 @@ function pageLabs(){const done=ST.get('labdone',{});$('#app').innerHTML=`<h1>ا�
  <div class="banner"><span class="di">${ic('flask',20)}</span><div><b style="font:700 15px var(--fd)">المعمل الافتراضي محسوب بالكيمياء الحقيقية</b><div class="sub">كل مرة عينة مجهولة جديدة. الـ pH بيتحسب بالمعادلات (تأين حمض الخليك والكربونات)، ولون المؤشر بيتغير زي الحقيقة بالظبط، فتتعلم توقف عند الـ End point الصح.</div></div></div>
  <div class="grid g3" style="margin-top:14px">${EXN.map((x,i)=>`<a class="door" href="exp${i+1}.html" style="background:linear-gradient(140deg,${x[3]},${x[3]}bb)"><span class="di">${ic('flask',24)}</span><b class="en" style="direction:ltr;text-align:left">Exp ${i+1}</b><span class="en" style="direction:ltr;text-align:left;font-size:15px;font-weight:700">Determination of ${x[1]}</span><span>${x[2]}${done[x[0]]?` · عملتها ${done[x[0]]} مرة ✓`:''}</span></a>`).join('')}</div>
  <h2>المقارنة في جدول واحد</h2>${cmpTable()}`}
-function cmpTable(){return `<div class="tbl cmp" dir="ltr"><table><tr><th></th><th>Exp 1: HCl</th><th>Exp 2: NaOH & Na₂CO₃</th><th>Exp 3: HCl & CH₃COOH</th></tr>
- <tr><td>Type</td><td>Direct</td><td>Two-indicators (+ displacement)</td><td>Two-indicators</td></tr>
+function cmpTable(){return `<div class="tbl cmp" dir="ltr"><table><tr><th></th><th>Exp 1: HCl ✓ Teams</th><th>Exp 2: NaOH & Na₂CO₃</th><th>Exp 3: HCl & CH₃COOH</th></tr>
+ <tr><td>Source</td><td>Teams file (official)</td><td>Practical manual</td><td>Practical manual</td></tr><tr><td>Type</td><td>Acid-base titration</td><td>Two-indicators (+ displacement)</td><td>Two-indicators</td></tr>
  <tr><td>Sample</td><td>10 ml HCl (× 3 readings)</td><td>10 ml mixture (× 2 flasks)</td><td>10 ml mixture (× 2 flasks)</td></tr>
  <tr><td>Titrant (burette)</td><td>0.1 N NaOH</td><td>0.2 N HCl</td><td>0.1 N NaOH</td></tr>
  <tr><td>ph.ph. (10 drops)</td><td>Colorless → first pink (30 sec)</td><td>Pink → Colorless · ≡ OH⁻ + ½ CO₃²⁻</td><td>Colorless → first pink (30 sec) · ≡ HCl + CH₃COOH</td></tr>

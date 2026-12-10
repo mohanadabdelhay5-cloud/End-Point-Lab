@@ -18,7 +18,7 @@ function beer(fulls,ws,k){return BASEW.map((b,i)=>b*fulls.reduce((m,f,j)=>m*Math
 function phpA(pH){return Math.min(1,1.7/(1+Math.pow(10,9.74-pH)))}
 function moF(pH){return 1/(1+Math.pow(10,3.46-pH))}
 function indInfo(ind,pH,v=0){const dil=Math.sqrt(10/(10+v));
- if(ind==='php'){const a=phpA(pH),x=a<0.06?0:a;return {fill:rgb(beer([PHP_FULL],[x],dil)),label:a<0.06?'Colorless':a<0.25?'Faint pink':a<0.6?'Pink':'Deep pink',ar:a<0.06?'مالهوش لون':a<0.25?'بمبي فاتح جدًا':a<0.6?'بمبي':'فوشيا غامق'}}
+ if(ind==='php'){const a=phpA(pH),x=a<0.06?0:a;return {fill:rgb(beer([PHP_FULL],[x],dil)),label:a<0.06?'Colorless':a<0.25?'Faint pink':'Pink',ar:a<0.06?'مالهوش لون':a<0.25?'بمبي فاتح':a<0.6?'بمبي':'بمبي غامق'}}
  const f=moF(pH);return {fill:rgb(beer([MO_RED,MO_YEL],[1-f,f],dil)),label:f<0.3?'Red':f<=0.7?'Orange':'Yellow',ar:f<0.3?'أحمر':f<=0.7?'برتقاني':'أصفر'}}
 function indColor(ind,pH,v){return indInfo(ind,pH,v)}
 /* experiments */
