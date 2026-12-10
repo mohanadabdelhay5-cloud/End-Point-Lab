@@ -63,7 +63,7 @@ function benchDraw0(){const ex=T.ex;if(T.fi>=ex.flasks.length)return T.opts.done
  const p=tState(),c=ph<2?{fill:'rgb(246,249,252)',label:ph?'Colorless':'—',ar:ph?'العينة لوحدها':'الفلاسك فاضي'}:indInfo(f.ind,p,T.v);
  const e=T.exp[T.fi],d=e-T.v,flashing=ph===3&&T.justAdded&&d>0&&d<1.0;
  const act=ph<3?`<button class="btn pri big" onclick="PHASE()">${['اسحب العينة','ضيف المؤشر','املأ البيوريت'][ph]}</button>`
-  :`<div class="ctl2"><button class="btn big" onclick="ADD(1)">دفعة<small dir="ltr">1 ml</small></button><button class="btn big ac" onclick="ADD(0.05)">نقطة<small dir="ltr">0.05 ml</small></button></div>
+  :`<div class="ctl3"><button class="btn big" onclick="ADD(1)">دفعة<small dir="ltr">1 ml</small></button><button class="btn big ac" onclick="ADD(0.05)">نقطة<small dir="ltr">0.05 ml</small></button>${train&&!T.opts.prac?`<button class="btn big jump" onclick="JUMP()">النتيجة على طول<small>⚡ اختصار</small></button>`:''}</div>${train&&!T.opts.prac?`<div class="jnote">⚡ «النتيجة على طول» بتوصلك للـ End point مرة واحدة. بس في الامتحان لازم تجرّب بالنقط، عشان ماتستعجلش وتعيد تاني.</div>`:''}
    <button class="btn pri big" style="margin-top:8px;width:100%" ${T.v>0?'':'disabled'} onclick="REC()">✓ اللون ثبت: سجّل القراءة</button>`;
  if(T.react&&T.react.includes('%C%'))T.react=T.react.replace('%C%',`<b class="en">${c.label}</b>`);
  const next=ph===0?`حط <bdi dir="ltr">10 ml</bdi> من العينة في الفلاسك`:ph===1?`ضيف ${I.drops==10?'10 نقط':'نقطتين'} <bdi dir="ltr">${I.name}</bdi> على العينة`:ph===2?`املأ البيوريت بـ <bdi dir="ltr">${tit.N} N ${tit.name}</bdi>`:(train?coach(ph,f,d,flashing):'نقّط وراقب لون الفلاسك');
@@ -113,8 +113,10 @@ function REC(){HOLD(0);const e=T.exp[T.fi],d=T.v-e;T.rec.push(T.v);if(T.opts.onR
  <div class="verdict ${d>0.1?'bad':d<-0.1?'mid':'ok'}">${d>0.1?`${overMsg(indInfo(f.ind,tState(),T.v).label).replace(/<button[\s\S]*$/,'')}`:d<-0.1?'وقفت بدري شوية، اللون لسه مثبتش. عيد تاني، بسيطة.':'الله أكبر! 👏 شغلك حلو برده يا دكتور. وقفت في المكان الصح بالظبط.'}</div>
  <p class="sub" style="margin-top:6px">الخط المتقطع في الرسمة هو قراءتك، والشريط الملوّن هو مدى المؤشر.</p>
  <div class="row" style="margin-top:8px">${Math.abs(d)>0.1?'<button class="btn" onclick="RETRY()">↺ عيد الفلاسك ده</button>':''}<button class="btn pri" onclick="NEXTF()">${T.fi<T.ex.flasks.length-1?'الفلاسك اللي بعده ←':'روح للحسابات ←'}</button></div></div>`);
- $$('.bench .ctl2 button, .bench .btn.pri.big').forEach(b=>b.disabled=true)}
+ $$('.bench .ctl3 button, .bench .btn.pri.big').forEach(b=>b.disabled=true)}
 function overMsg(lab){return `<div class="xb"><b>ربنا يبارك… عيد تاني، بسيطة.</b></div><button class="btn sm retry" onclick="RETRY()">↺ عيد الفلاسك</button>`}
+function JUMP(){if((T.ph||0)<3)return;const e=T.exp[T.fi],t=+(Math.ceil(e/0.05-1e-9)*0.05).toFixed(2);if(T.v>=t){toast('إنت وصلت أو عدّيت الـ End point خلاص');return}
+ const pv=T.v;T.v=t;T.anim={pv,pfill:T.lastFill};T.cnt=[pv,T.v,900];T.pts.push([T.v,tState()]);T.sw=1;T.justAdded=2;T.react='⚡ وصلناك للـ End point على طول';benchDraw()}
 function RETRY(){if(T.rec.length>T.fi)T.rec.length=T.fi;if(T.opts.onRec)T.opts.onRec();T.v=0;T.ph=0;T.pts=[];T.react='';T.sc=0;benchDraw();T.host.scrollIntoView({behavior:'smooth',block:'start'})}
 function NEXTF(){T.react='';T.fi++;T.v=0;T.pts=[];T.sc=0;T.ph=0;benchDraw();T.host.scrollIntoView({behavior:'smooth',block:'start'})}
 function curveSVG(pts,vmax,ind,mark){const W=520,H=230,L=34,B=24,x=v=>L+v/vmax*(W-L-10),y=p=>H-B-p/14*(H-B-10);const r=IND[ind].range;
