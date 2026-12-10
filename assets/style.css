@@ -339,3 +339,4 @@ pre.enb{direction:ltr;text-align:left;white-space:pre-wrap;font:700 15px/1.75 va
 .calclink{display:block;margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#fff6e2,#fff);border:2px solid #e0a63a;color:#6b4a0d;text-decoration:none;font:700 15px var(--fd)}
 .keys .kc{display:inline-block;background:#fff;border:1px solid #a5d8e2;border-radius:8px;padding:1px 8px;margin:2px 0;font:800 14px var(--fe);color:#0f172a}
 .keys .kc{unicode-bidi:isolate;direction:ltr}
+pre.enb.paper2{background:#fbf7ec;color:#1d1a16;border:1px solid #e7dcc3;font-size:13.5px;line-height:1.8}
