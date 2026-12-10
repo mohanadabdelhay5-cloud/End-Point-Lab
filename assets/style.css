@@ -340,3 +340,4 @@ pre.enb{direction:ltr;text-align:left;white-space:pre-wrap;font:700 15px/1.75 va
 .keys .kc{display:inline-block;background:#fff;border:1px solid #a5d8e2;border-radius:8px;padding:1px 8px;margin:2px 0;font:800 14px var(--fe);color:#0f172a}
 .keys .kc{unicode-bidi:isolate;direction:ltr}
 pre.enb.paper2{background:#fbf7ec;color:#1d1a16;border:1px solid #e7dcc3;font-size:13.5px;line-height:1.8}
+@media(max-width:420px){pre.enb.paper2{font-size:12px;padding:10px}pre.enb{font-size:13.5px}}
