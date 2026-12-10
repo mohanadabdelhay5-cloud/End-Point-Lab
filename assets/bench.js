@@ -5,6 +5,7 @@ let LK='e1';
 function pageMain(){const h=location.hash.slice(1);LK=['e1','e2','e3'].includes(h)?h:ST.get('lk','e1');
  $('#app').innerHTML=verseHTML()+`<div class="xpick">${EXN.map((x,i)=>`<button class="xp ${LK==x[0]?'on':''}" style="--c:${x[3]}" onclick="LKSET('${x[0]}')"><span class="en">Exp ${i+1}${i===0?' · Teams ✓':''}</span><b class="en">${x[1]}</b></button>`).join('')}</div>
  <div id="srcb"></div><div class="labgrid"><div><div id="benchhost"></div></div><aside><div id="nowbox"></div><div id="paper"></div></aside></div>
+ <a class="calclink" href="calctrain.html">📝 <b>مش فاهم القوانين؟</b> امتحن نفسك في الحسابات خطوة خطوة ←</a>
  <div id="drawers"></div>`;showVerse();LKSET(LK,1)}
 function LKSET(k,first){LK=k;ST.set('lk',k);if(!first)history.replaceState(null,'','#'+k);$$('.xp').forEach((b,i)=>b.classList.toggle('on',EXN[i][0]===k));
  $('#srcb').innerHTML=srcBanner(k);bench(k,$('#benchhost'),{onDraw:liveNow,onRec:livePaper,done:liveDone});livePaper();drawers()}
