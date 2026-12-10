@@ -26,10 +26,27 @@ function drawers(){const E=EXT[LK];const d=(t,body,open)=>`<details class="drw" 
  ${d('الفكرة في سطرين',`<p style="line-height:1.9">${esc(E.idea)}</p>${E.principle?`<div class="pts" style="margin-top:8px">${E.principle.map(p=>`<div class="pt"><div class="e">${p}</div></div>`).join('')}</div>`:''}`)}
  ${d('المعادلات',E.eq.map(x=>`<div class="fx">${x}</div>`).join('')+(E.nb?`<div class="pt" style="margin-top:8px"><div class="e">${E.nb}</div></div>`:''))}
  ${d(E.src==='teams'?'الخطوات بالحرف من ملف التيمز':'الخطوات بالحرف من مذكرة العملي',(E.prep?`<p class="en" style="text-align:left;font:600 15px var(--fe)">${E.prep}</p>`:'')+E.flasks.map(f=>`<h3 class="en" style="text-align:left;margin-top:10px">${f.h}</h3>${f.pre?`<p class="en" style="text-align:left">${f.pre}</p>`:''}${f.ar?`<p class="sub">${f.ar}</p>`:''}${f.ar?'':`<ol class="en" style="text-align:left;padding-left:22px;font:500 15px/1.8 var(--fe)">${f.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`}`).join(''))}
- ${d('الحسابات (القوانين)',E.calc.map(x=>`<div class="fx">${x}</div>`).join(''))}
+ ${d('الحسابات خطوة خطوة',`<ol class="calcsteps">${CALC_AR[LK].map(x=>`<li>${x}</li>`).join('')}</ol><h3 style="margin-top:12px">القوانين زي ما بتتكتب</h3>`+E.calc.map(x=>`<div class="fx">${x}</div>`).join(''),true)}
  ${d('Notes و ليه',`<div class="pts">${E.notes.map(n=>`<div class="pt"><div class="e">${n}</div></div>`).join('')}</div><div class="tip"><b>افهمها كده: </b>${esc(E.why)}</div>`)}
  ${d(E.src==='teams'?'سلايدات ملف التيمز':'صفحات المذكرة',`<div class="slides">${E.img.map(x=>`<figure onclick="zoom('img/${x}.jpg',${JSON.stringify(E.img.map(y=>'img/'+y+'.jpg')).replace(/"/g,"'")})"><img loading="lazy" src="img/${x}.jpg" alt=""><figcaption>${imgCap(x)}</figcaption></figure>`).join('')}</div>`)}
  <div class="row" style="margin-top:14px"><a class="btn pri" href="practical.html">الامتحان العملي</a><a class="btn" href="theory.html">الشرح والقوانين</a><a class="btn" href="review.html">مراجعة سريعة</a></div>`}
 
 function srcBanner(k){return EXT[k].src==='teams'?`<div class="srcb teams"><b>✓ التجربة دي من ملف التيمز (HCl ≠ NaOH)</b><span>ده الملف الرسمي اللي غالبًا هتشتغلوا عليه في المعمل. الخطوات والقوانين وجدول الـ Results هنا بالحرف منه.</span></div>`
  :`<div class="srcb other"><b>التجربة دي من مصادر الموقع (مش من ملف التيمز)</b><span>مكتوبة من مذكرة العملي (Practical neutralization titrations) ومحاضرات Acid-base titration، للمذاكرة. ملف التيمز فيه تجربة HCl ≠ NaOH بس.</span></div>`}
+
+const CALC_AR={
+ e1:['<b>اكتب المعادلة:</b> HCl + NaOH → NaCl + H₂O. منها 1 NaOH (الـ standard) ≡ 1 HCl (الـ sample)، يعني a = 1.',
+  '<b>احسب F</b> (وزن الـ HCl اللي بيكافئ 1 ml من الـ NaOH): F = (1 × 36.5 × 0.1) ÷ 1000 = <b>0.00365 g</b>.',
+  '<b>اكتب التلات قراءات</b> في جدول الـ Results، واجمعهم واقسم على 3 عشان تطلع الـ <b>Mean</b>.',
+  '<b>احسب التركيز:</b> Concn. = Mean × F × 1000 ÷ 10. <b>مثال:</b> لو الـ Mean = 9.80 ml يبقى 9.80 × 0.00365 × 1000 ÷ 10 = <b>3.577 g/L</b>.'],
+ e2:['<b>اكتب القراءتين:</b> E.P₁ (ph.ph.) ≡ OH⁻ + ½ CO₃²⁻، و E.P₂ (M.O.) ≡ OH⁻ + CO₃²⁻.',
+  '<b>حجم الكربونات</b> = 2 × (E.P₂ − E.P₁)، لأن الفرق بينهم هو نص الكربونات.',
+  '<b>حجم الـ NaOH</b> = E.P₂ − حجم الكربونات.',
+  '<b>NaOH:</b> F = (1 × 40 × 0.2) ÷ 1000 = 0.008 g، والتركيز = حجم الـ NaOH × 0.008 × 1000 ÷ 10.',
+  '<b>Na₂CO₃:</b> a = ½ (لأن 2 HCl ≡ 1 Na₂CO₃)، فـ F = (½ × 106 × 0.2) ÷ 1000 = 0.0106 g، والتركيز = حجم الكربونات × 0.0106 × 1000 ÷ 10.',
+  '<b>مثال:</b> E.P₁ = 8 و E.P₂ = 12 ← الكربونات = 2 × 4 = 8 ml، والـ NaOH = 12 − 8 = 4 ml.'],
+ e3:['<b>اكتب القراءتين:</b> E.P₁ (M.O.) ≡ HCl بس، و E.P₂ (ph.ph.) ≡ HCl + CH₃COOH.',
+  '<b>حجم الـ CH₃COOH</b> = E.P₂ − E.P₁.',
+  '<b>HCl:</b> F = (1 × 36.5 × 0.1) ÷ 1000 = 0.00365 g، والتركيز = E.P₁ × 0.00365 × 1000 ÷ 10.',
+  '<b>CH₃COOH:</b> F = (1 × 60 × 0.1) ÷ 1000 = 0.006 g، والتركيز = (E.P₂ − E.P₁) × 0.006 × 1000 ÷ 10.',
+  '<b>مثال:</b> E.P₁ = 6 و E.P₂ = 10 ← الـ CH₃COOH = 4 ml، وتركيزه = 4 × 0.006 × 1000 ÷ 10 = <b>2.4 g/L</b>.']};
