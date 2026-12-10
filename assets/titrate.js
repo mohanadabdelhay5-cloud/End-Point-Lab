@@ -81,8 +81,8 @@ function coach(ph,f,d,flashing){const x=T.ex.flasks[T.fi];
  if(ph===2)return `بص على لون الفلاسك: ده لون البداية (<b class="en">${esc(x.from)}</b>). هتوقف أول ما يبقى <b class="en">${esc(x.to)}</b>.`;
  if(T.v===0)return `ابدأ بـ <b>دفعة</b> (<bdi dir="ltr">1 ml</bdi> مرة واحدة). لما اللون يبدأ يظهر ويختفي، كمّل بـ <b>نقطة</b> (نقطة واحدة). هتوقف أول ما يبقى <b class="en">${esc(x.to)}</b>.`;
  const lab=indInfo(x.ind,tState(),T.v).label,to=/pink/i.test(x.to)?/pink/i:new RegExp(x.to.split(' ')[0],'i'),hit=to.test(lab)&&!(x.ind==='php'&&/colorless/i.test(x.to)&&/pink/i.test(lab));
- if(hit&&d>-0.12)return `اللون بقى <b class="en">${esc(lab)}</b> وثبت. ده الـ <b>End point</b>: دوس «سجّل».`;
- if(hit)return 'عدّيت الـ End point (نزّلت زيادة). سجّل وشوف الفرق، والمرة الجاية لما اللون يبدأ يظهر ويختفي قلّل لنقطة نقطة.';
+ if(hit&&d>=-0.12)return `اللون بقى <b class="en">${esc(lab)}</b> وثبت. ده الـ <b>End point</b>: دوس «سجّل».`;
+ if(hit||d<-0.12)return overMsg(lab);
  if(d>1)return 'كمّل دفعات، اللون لسه زي ما هو.';
  return flashing?'شفت اللون ظهر واختفى؟ يبقى <b>قرّبت جدًا</b>. من دلوقتي <b>نقطة واحدة</b> بس، وبص بعد كل نقطة.':'قرّبت! كمّل <b>نقطة نقطة</b>.'}
 function TMODE(m){T.mode=m;ST.set('tmode',m);benchDraw()}
@@ -94,9 +94,13 @@ function REC(){HOLD(0);const e=T.exp[T.fi],d=T.v-e;T.rec.push(T.v);if(T.opts.onR
  const f=T.ex.flasks[T.fi];
  T.host.insertAdjacentHTML('beforeend',`<div class="card fbcard" style="margin-top:12px"><div class="row"><span class="pill ${q[1]}">${q[0]}</span><b class="en">E.P. = ${T.v.toFixed(2)} ml</b><span class="sub en">(expected ≈ ${e.toFixed(2)} ml · equivalence ${T.eqv[T.fi].toFixed(2)} ml)</span></div>
  <div style="margin-top:10px">${curveSVG(curve(T.ex,T.sm,Math.max(e*1.6,T.v+2)),Math.max(e*1.6,T.v+2),f.ind,T.v)}</div>
- <p class="sub" style="margin-top:6px">${d>0.1?'إنت زودت بعد ما اللون اتغير. أول ما تقرّب، نقّط نقطة نقطة.':d<-0.1?'وقفت بدري قبل ما اللون يتغير فعلًا.':'وقفت في المكان الصح بالظبط.'} الخط المتقطع هو قراءتك، والشريط الملوّن هو مدى المؤشر.</p>
- <button class="btn pri" style="margin-top:8px" onclick="NEXTF()">${T.fi<T.ex.flasks.length-1?'الفلاسك اللي بعده ←':'روح للحسابات ←'}</button></div>`);
+ <div class="verdict ${d>0.1?'bad':d<-0.1?'mid':'ok'}">${d>0.1?`${overMsg(indInfo(f.ind,tState(),T.v).label).replace(/<br><button[\s\S]*$/,'')}`:d<-0.1?'وقفت بدري شوية، اللون لسه مثبتش. عيد تاني، بسيطة.':'الله أكبر! 👏 شغلك حلو برده يا دكتور. وقفت في المكان الصح بالظبط.'}</div>
+ <p class="sub" style="margin-top:6px">الخط المتقطع في الرسمة هو قراءتك، والشريط الملوّن هو مدى المؤشر.</p>
+ <div class="row" style="margin-top:8px">${Math.abs(d)>0.1?'<button class="btn" onclick="RETRY()">↺ عيد الفلاسك ده</button>':''}<button class="btn pri" onclick="NEXTF()">${T.fi<T.ex.flasks.length-1?'الفلاسك اللي بعده ←':'روح للحسابات ←'}</button></div></div>`);
  $$('.bench button').forEach(b=>b.disabled=true)}
+function overMsg(lab){const j=/pink/i.test(lab)?'الفلاسك بقى بمبي أكتر من فستان فرح 😂':/red/i.test(lab)?'الفلاسك احمرّ من الكسوف 😂 إنت نزّلت زيادة':/yellow/i.test(lab)?'الفلاسك بقى أصفر زي الكركم 😂':'اللون راح ومش راجع تاني 😂';
+ return `<span class="joke">${j}</span><br>ربنا يبارك… عدّيت الـ End point. عيد تاني، بسيطة.<br><button class="btn sm retry" onclick="RETRY()">↺ عيد الفلاسك ده</button>`}
+function RETRY(){if(T.rec.length>T.fi)T.rec.length=T.fi;if(T.opts.onRec)T.opts.onRec();T.v=0;T.ph=0;T.pts=[];T.react='';T.sc=0;benchDraw();T.host.scrollIntoView({behavior:'smooth',block:'start'})}
 function NEXTF(){T.react='';T.fi++;T.v=0;T.pts=[];T.sc=0;T.ph=0;benchDraw();T.host.scrollIntoView({behavior:'smooth',block:'start'})}
 function curveSVG(pts,vmax,ind,mark){const W=520,H=230,L=34,B=24,x=v=>L+v/vmax*(W-L-10),y=p=>H-B-p/14*(H-B-10);const r=IND[ind].range;
  const band=`<rect x="${L}" y="${y(r[1])}" width="${W-L-10}" height="${y(r[0])-y(r[1])}" fill="${ind=='php'?'#e0218a22':'#ef7d1a2a'}"/><text x="${W-14}" y="${y(r[1])-3}" text-anchor="end" font-size="11" font-family="Inter Tight" fill="#5b6573">${IND[ind].name} range ${r[0]}–${r[1]}</text>`;

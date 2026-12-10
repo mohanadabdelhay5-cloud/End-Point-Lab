@@ -274,3 +274,7 @@ footer{background:transparent;border:0;padding:10px 0 26px}
 .ladd{margin-top:10px;border:1px solid var(--ln);border-radius:14px;background:#fff}.ladd summary{cursor:pointer;padding:10px 12px;font:700 14px var(--fd);color:var(--mut)}.ladd .ladder{border:0;margin-top:0}
 .bfoot{display:flex;justify-content:space-between;margin-top:12px}.lnk{background:none;border:0;color:var(--mut);font:700 13px var(--fd);text-decoration:underline;cursor:pointer;padding:6px}
 .srcb{padding:8px 12px}
+.joke{font:800 16px var(--fd)}
+.retry{margin-top:8px}
+.verdict{margin-top:10px;padding:12px 14px;border-radius:14px;font:700 15.5px/1.8 var(--fd)}
+.verdict.ok{background:#e8f6ef;border:1.5px solid #12865a;color:#0b5e3f}.verdict.bad{background:#fdecec;border:1.5px solid #e08a8a;color:#8a1f1f}.verdict.mid{background:#fff6e2;border:1.5px solid #e0a63a;color:#7a5410}
