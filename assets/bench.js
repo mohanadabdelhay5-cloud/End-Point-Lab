@@ -32,7 +32,7 @@ function drawers(){const E=EXT[LK];const d=(t,body,open)=>`<details class="drw" 
  ${d(E.src==='teams'?'سلايدات ملف التيمز':'صفحات المذكرة',`<div class="slides">${E.img.map(x=>`<figure onclick="zoom('img/${x}.jpg',${JSON.stringify(E.img.map(y=>'img/'+y+'.jpg')).replace(/"/g,"'")})"><img loading="lazy" src="img/${x}.jpg" alt=""><figcaption>${imgCap(x)}</figcaption></figure>`).join('')}</div>`)}
  <div class="row" style="margin-top:14px"><a class="btn pri" href="practical.html">الامتحان العملي</a><a class="btn" href="theory.html">الشرح والقوانين</a><a class="btn" href="review.html">مراجعة سريعة</a></div>`}
 
-function srcBanner(k){return EXT[k].src==='teams'?`<div class="srcb teams"><b>✓ من ملف التيمز: ده اللي هتشتغلوا عليه</b><span>📌 لازم <b>3 قراءات</b>: يعني تعيد نفس التجربة 3 مرات، كل مرة <bdi dir="ltr">10 ml</bdi> جديدة من نفس العينة في فلاسك نضيف، وتكتب رقم البيوريت كل مرة. بعدها تحسب الـ <b>Mean</b> (المجموع ÷ 3) وتحطه مكان E.P₁ في القانون.</span></div>`
+function srcBanner(k){return EXT[k].src==='teams'?`<div class="srcb teams"><b>✓ من ملف التيمز: ده اللي هتشتغلوا عليه</b><span>📌 الأفضل تعمل <b>3 قراءات</b>: يعني تعيد نفس التجربة 3 مرات، كل مرة <bdi dir="ltr">10 ml</bdi> جديدة من نفس العينة في فلاسك نضيف، وتكتب رقم البيوريت كل مرة. بعدها تحسب الـ <b>Mean</b> (المجموع ÷ 3) وتحطه مكان E.P₁ في القانون.</span></div>`
  :`<div class="srcb other"><b>من مذكرة العملي (مش من ملف التيمز)</b></div>`}
 
 const CALC_AR={
